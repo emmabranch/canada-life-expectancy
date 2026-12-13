@@ -8,10 +8,11 @@
 #
 #   1. Age-standardized mortality rates (ASMRs) per 100,000 by cause group,
 #      sex, and year (2000 to 2024), direct method, standard population =
-#      Canada 2011 (both sexes). The standard is derived from StatCan's own
-#      2011 deaths and age-specific rates in 13-10-0392-01 (population =
-#      deaths / rate); StatCan's published standard uses 2011 population
-#      estimates, so small differences are possible (verify).
+#      Canada 2021 (both sexes), matching the standard Statistics Canada uses
+#      for its own ASMRs in the 2024 deaths release (The Daily, 13 January
+#      2026). The standard is derived from StatCan's own 2021 deaths and
+#      age-specific rates in 13-10-0392-01 (population = deaths / rate), so it
+#      may differ slightly from one built from population estimates.
 #      95% confidence intervals use the gamma method (Fay and Feuer 1997).
 #      Rate ratios compare 2021 and 2024 with 2019, with 95% confidence
 #      intervals from the log-normal approximation.
@@ -74,7 +75,7 @@ deaths <- read.csv("data/processed/deaths_by_cause_group.csv",
 pops <- deaths %>% distinct(year, sex, age_group, pop, total)
 
 # ---- 1. Age-standardized mortality rates ------------------------------------
-std <- pops %>% filter(year == 2011, sex == "Both sexes") %>%
+std <- pops %>% filter(year == 2021, sex == "Both sexes") %>%
   transmute(age_group, w = pop / sum(pop))
 
 # Fay and Feuer (1997) gamma interval for a directly standardized rate

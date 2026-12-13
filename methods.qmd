@@ -14,16 +14,16 @@ Both tables were downloaded in December 2026 with the cansim R package. Statisti
 
 The 142 nested causes in table 13-10-0392-01 were combined into 14 mutually exclusive groups that add up to all deaths in every year, sex, and age group.
 
-| Group | Statistics Canada causes | ICD-10 codes (verify) |
+| Group | Statistics Canada causes | ICD-10 codes |
 |---|---|---|
 | Cancers | Malignant neoplasms | C00–C97 |
 | Heart diseases | Diseases of heart | I00–I09, I11, I13, I20–I51 |
 | Stroke (cerebrovascular diseases) | Cerebrovascular diseases | I60–I69 |
-| Other circulatory diseases | Major cardiovascular diseases, minus heart and cerebrovascular | Rest of I00–I78 |
-| COVID-19 | COVID-19 | U07.1, U07.2 |
+| Other circulatory diseases | Major cardiovascular diseases, minus heart and cerebrovascular | I10, I12, I15, I70–I78 |
+| COVID-19 | COVID-19 | U07.1, U07.2, U10.9 |
 | Influenza and pneumonia | Influenza and pneumonia; other acute lower respiratory infections | J09–J18, J20–J22 |
 | Chronic lung diseases | Chronic lower respiratory diseases | J40–J47 |
-| Dementia and Alzheimer's | Dementia; Alzheimer's disease | F01, F03, G30 |
+| Dementia and Alzheimer's | Dementia; Alzheimer's disease | F01.0–F01.9, F03, G30 |
 | Diabetes | Diabetes mellitus | E10–E14 |
 | Accidental poisoning | Accidental poisoning and exposure to noxious substances | X40–X49 |
 | Other unintentional injuries | Accidents (unintentional injuries), minus accidental poisoning | V01–X39, X50–X59, Y85–Y86 |
@@ -33,7 +33,9 @@ The 142 nested causes in table 13-10-0392-01 were combined into 14 mutually excl
 
 : {.striped}
 
-Ill-defined causes were kept as their own group because they rose from 4,241 deaths in 2019 to 12,683 in 2024. Statistics Canada notes that this chapter includes deaths still under investigation by a coroner or medical examiner (verify).
+Codes are as listed by Statistics Canada for each cause in table 13-10-0392-01.
+
+Ill-defined causes were kept as their own group because they rose from 4,241 deaths in 2019 to 12,683 in 2024. Since the 2020 data year, Statistics Canada has coded deaths pending a coroner or medical examiner investigation (R99.1) and deaths whose cause information has not yet been received (R99.2) in this chapter, and notes that these codes are likely to change over the following one or two years ([The Daily, 13 January 2026](https://www150.statcan.gc.ca/n1/daily-quotidien/260113/dq260113b-eng.htm)).
 
 ## Life tables
 
@@ -53,7 +55,7 @@ Ill-defined causes were kept as their own group because they rose from 4,241 dea
 
 **Random variation.** 95% confidence intervals for the Horiuchi contributions came from 1,000 Monte Carlo simulations. In each run, every death count (by year, sex, age group, and cause group) was redrawn from a Poisson distribution with mean equal to the observed count, rates were recalculated, and the decomposition was rerun; the 2.5th and 97.5th percentiles form the interval (similar to Andreev and Shkolnikov 2010). The simulations used 20 integration steps to save time; results with 20 and 50 steps differed by at most 0.00002 years. These intervals cover random variation in death counts only, not changes in how deaths are coded.
 
-**Provincial changes.** The intervals for the change in each province's life expectancy combine Statistics Canada's published margins of error for the two years as if they were independent (the square root of the sum of squares). This is an approximation (verify).
+**Provincial changes.** Statistics Canada publishes a margin of error for each life table value, at the 95% level ([Life Tables, Canada, Provinces and Territories](https://www150.statcan.gc.ca/n1/pub/84-537-x/84-537-x2025001-eng.htm)). The intervals for the change in each province's life expectancy combine the two years' margins of error as if the years were independent (the square root of the sum of squares). This is an approximation.
 
 ## Sensitivity analysis: ill-defined causes
 
@@ -66,7 +68,7 @@ Results are reported as robust when the main analysis and both scenarios agree i
 
 ## Other measures
 
-**Age-standardized mortality rates.** Direct standardization to the 2011 Canadian population (both sexes), with 95% confidence intervals from the gamma method (Fay and Feuer 1997). The 2011 standard population was derived from table 13-10-0392-01 itself (deaths divided by rates), so it may differ slightly from Statistics Canada's published standard (verify). Rate ratios compare 2021 and 2024 with 2019, with 95% confidence intervals from the log-normal approximation.
+**Age-standardized mortality rates.** Direct standardization to the 2021 Canadian population (both sexes), the same standard Statistics Canada uses for its age-standardized rates in the 2024 deaths release, with 95% confidence intervals from the gamma method (Fay and Feuer 1997). The standard population was derived from table 13-10-0392-01 itself (2021 deaths divided by rates), so it may differ slightly from one built from population estimates. Rate ratios compare 2021 and 2024 with 2019, with 95% confidence intervals from the log-normal approximation.
 
 **Years of life lost.** Deaths in each age group multiplied by remaining life expectancy at the midpoint of that age group, from the 2019 Canadian life table for the same sex. Rates are per 100,000 population.
 

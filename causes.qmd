@@ -75,7 +75,7 @@ viewof periodC = Inputs.radio(["All three", ...periods], {value: width < 640 ? "
 ::: {.callout-note appearance="simple"}
 ## Why "ill-defined causes" matters
 
-Deaths coded to symptoms or an unknown cause (ICD-10 chapter R) rose from 4,241 in 2019 to 12,683 in 2024. Statistics Canada notes that this group includes deaths still under investigation by a coroner or medical examiner, which are usually recoded to a specific cause once the investigation ends (verify). Some of these are likely to be injuries, including drug toxicity deaths and suicides. Until they are recoded, injury causes look smaller than they are, and "ill-defined" looks larger. The sensitivity analysis reassigns these deaths (A) in proportion to all other causes, and (B) at ages 15 to 64, to injuries only.
+Deaths coded to symptoms or an unknown cause (ICD-10 chapter R) rose from 4,241 in 2019 to 12,683 in 2024. This group includes deaths pending a coroner or medical examiner investigation and deaths whose cause information had not yet reached Statistics Canada, which expects many of these codes to change over the following one or two years. Some of these are likely to be injuries, including drug toxicity deaths and suicides. Until they are recoded, injury causes look smaller than they are, and "ill-defined" looks larger. The sensitivity analysis reassigns these deaths (A) in proportion to all other causes, and (B) at ages 15 to 64, to injuries only.
 :::
 
 ## Death rates over time
@@ -113,7 +113,7 @@ viewof sexT = Inputs.radio(["Both sexes", "Females", "Males"], {value: "Both sex
 }
 ```
 
-[Direct standardization to Canada's 2011 population; pink band is the 95% confidence interval (gamma method). Hover over a point for the number of deaths.]{.small .text-muted}
+[Direct standardization to Canada's 2021 population, the standard Statistics Canada uses; pink band is the 95% confidence interval (gamma method). Hover over a point for the number of deaths.]{.small .text-muted}
 
 ## Rate ratios compared with 2019
 
