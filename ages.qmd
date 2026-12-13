@@ -1,0 +1,134 @@
+---
+title: "Ages"
+subtitle: "Which ages gained years of life expectancy, and which lost them"
+---
+
+```{ojs}
+//| echo: false
+import {eb, ebPlot} from "./js/eb_charts.js"
+import {nameOf, colours, signed, ageShort} from "./js/site.js"
+ciAge = FileAttachment("data/processed/horiuchi_ci_by_age.csv").csv({typed: true})
+ac    = FileAttachment("data/processed/horiuchi_age_cause.csv").csv({typed: true})
+lv    = FileAttachment("data/processed/lifespan_variation.csv").csv({typed: true})
+periods = ["2019 to 2021", "2021 to 2024", "2019 to 2024"]
+ageOrder = Array.from(new Set(ciAge.map(d => d.age_group)))
+```
+
+Life expectancy at birth sums up death rates at every age, so a change in it can be traced back to the ages where death rates changed. Between 2019 and 2024, higher death rates at ages 30 to 49 took about 0.16 years away from life expectancy at birth, while lower death rates at ages 80 and over added about 0.09 years.
+
+In the first two years of the pandemic the pattern was different. From 2019 to 2021, almost all of the fall came from ages 15 to 64 (−0.59 years) and 65 to 79 (−0.15 years). At ages 80 and over, higher COVID-19 death rates were offset by lower death rates from other causes, so the net contribution was close to zero (+0.01 years).
+
+## Contributions by age
+
+```{ojs}
+//| echo: false
+viewof periodA = Inputs.radio(periods, {value: "2019 to 2024", label: "Period"})
+viewof sexA = Inputs.radio(["Both sexes", "Females", "Males"], {value: "Both sexes", label: "Sex"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const rows = ciAge.filter(d => d.comparison === periodA && d.sex === sexA)
+  const total = rows.reduce((s, d) => s + d.estimate, 0)
+  return ebPlot(Plot, {
+    width: Math.min(width, 800), height: 380, marginLeft: 56, marginBottom: width < 640 ? 62 : 44,
+    x: {domain: ageOrder, label: "Age group (years)", labelOffset: width < 640 ? 56 : 38, tickFormat: ageShort, tickRotate: width < 640 ? -45 : 0},
+    y: {label: "Years of life expectancy", grid: true, tickFormat: v => signed(v, 2)},
+    marks: [
+      Plot.barY(rows, {x: "age_group", y: "estimate", fill: d => d.estimate >= 0 ? eb.ink : colours.red, stroke: eb.ink, inset: 2}),
+      Plot.ruleX(rows, {x: "age_group", y1: "lower_95", y2: "upper_95", stroke: colours.pink, strokeWidth: 2.5}),
+      Plot.ruleY([0], {stroke: eb.ink}),
+      Plot.tip(rows, Plot.pointerX({x: "age_group", y: "estimate",
+        title: d => `Ages ${d.age_group.replace(" years", "")}: ${signed(d.estimate, 3)} years\n95% CI ${signed(d.lower_95, 3)} to ${signed(d.upper_95, 3)}`})),
+      Plot.text([`Sum of all ages: ${signed(total, 2)} years`], {frameAnchor: "top-left", dx: 8, dy: 4, fontWeight: 700, fill: eb.ink})
+    ]
+  })
+}
+```
+
+```{=html}
+<div class="legend-row">
+  <span><i style="background:#111111"></i>Added years</span>
+  <span><i style="background:#E0002B"></i>Took away years</span>
+  <span><i style="background:#FFB8DA;height:14px;width:3px"></i>95% confidence interval</span>
+</div>
+```
+
+[Horiuchi decomposition by age group, summed across causes. The sum uses an abridged life table, so it can differ slightly from the change in Statistics Canada's published life expectancy (for both sexes, 2019 to 2024: −0.09 here, compared with −0.06 published). Hover over a bar for exact values.]{.small .text-muted}
+
+## Ages and causes together
+
+Each cell shows how much one cause, at one age, contributed to the change in life expectancy. Darker ink means more years added; deeper red means more years taken away.
+
+```{ojs}
+//| echo: false
+viewof periodH = Inputs.radio(periods, {value: "2019 to 2024", label: "Period"})
+viewof sexH = Inputs.radio(["Both sexes", "Females", "Males"], {value: "Both sexes", label: "Sex"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const rows = ac.filter(d => d.comparison === periodH && d.sex === sexH).map(d => ({...d, name: nameOf(d.cause_group)}))
+  const byCause = d3.rollups(rows, v => d3.sum(v, d => d.contribution), d => d.name).sort((a, b) => b[1] - a[1]).map(d => d[0])
+  const M = 0.05
+  return ebPlot(Plot, {
+    width: Math.min(width, 860), height: 60 + 26 * byCause.length,
+    marginLeft: width < 640 ? 194 : 190, marginBottom: 64, padding: 0.06,
+    x: {domain: ageOrder, label: "Age group (years)", labelOffset: 58, tickFormat: ageShort, tickRotate: -45,
+        ticks: width < 640 ? ageOrder.filter((d, i) => i % 3 === 0) : ageOrder},
+    y: {domain: byCause, label: null},
+    color: {type: "linear", domain: [-M, 0, M], range: [colours.red, eb.paper, eb.ink], clamp: true,
+            legend: true, label: "Years of life expectancy", tickFormat: v => signed(v, 2), width: 300},
+    marks: [
+      Plot.cell(rows, {x: "age_group", y: "name", fill: "contribution", stroke: eb.grid, strokeWidth: 0.5}),
+      Plot.tip(rows, Plot.pointer({x: "age_group", y: "name",
+        title: d => `${d.name}, ages ${d.age_group.replace(" years", "")}\n${signed(d.contribution, 3)} years`}))
+    ]
+  })
+}
+```
+
+[Causes are sorted from most years added (top) to most taken away (bottom). The colour scale stops at ±0.05 years, so the largest cells are not shown at full strength; hover for exact values.]{.small .text-muted}
+
+What the grid shows for 2019 to 2024:
+
+- **Accidental poisonings** took years away mostly at ages 30 to 49.
+- **Cancers** added years mostly at ages 55 to 84.
+- **COVID-19** took years away mostly at ages 75 and over.
+- **Ill-defined causes** took years away at every age, including the youngest age groups.
+
+## How much lifespans vary
+
+Life expectancy is an average. Lifespan variation measures how spread out ages at death are around that average. This page uses e-dagger (e†), the average number of years of life lost at the time of death. When more people die young, e† rises, even if average life expectancy barely changes.
+
+```{ojs}
+//| echo: false
+viewof sexV = Inputs.radio(["Both sexes", "Females", "Males"], {value: "Both sexes", label: "Sex"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const rows = lv.filter(d => d.geo === "Canada" && d.sex === sexV)
+  const lab = rows.filter(d => [2019, 2021, 2024].includes(d.year))
+  const panel = (y, label, colour, fmt) => ebPlot(Plot, {
+    width: Math.min(width, 800), height: 230, marginLeft: 56, marginRight: 30,
+    x: {label: null, tickFormat: d => String(d), domain: [1980, 2024]},
+    y: {label, grid: true, nice: true},
+    marks: [
+      Plot.ruleX([2019.5], {stroke: eb.muted, strokeDasharray: "3,3"}),
+      Plot.lineY(rows, {x: "year", y, stroke: colour, strokeWidth: 2.5}),
+      Plot.dot(lab, {x: "year", y, r: 5, fill: eb.white, stroke: eb.ink, strokeWidth: 2}),
+      Plot.text(lab, {x: "year", y, text: d => d[y].toFixed(fmt), dy: -13, dx: -6, fontWeight: 700, fill: eb.ink}),
+      Plot.tip(rows, Plot.pointerX({x: "year", y, title: d => `${d.year}: ${d[y].toFixed(2)}`}))
+    ]
+  })
+  return html`${panel("e0", "Life expectancy at birth (years)", colours.red, 1)}${panel("edagger", "Lifespan variation, e† (years)", eb.ink, 2)}`
+}
+```
+
+[Both measures calculated from Statistics Canada's single-year complete life tables (13-10-0837-01). Dotted line marks the start of the pandemic years. Dots mark 2019, 2021, and 2024.]{.small .text-muted}
+
+For both sexes combined, e† fell from 12.5 years in 1980 to 10.5 in 2019, then rose to 11.0 in 2021 and was 10.7 in 2024. Life expectancy in 2024 was close to 2019, but ages at death were still more spread out, which is consistent with the higher death rates at ages 30 to 49 shown above.

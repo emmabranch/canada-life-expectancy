@@ -1,0 +1,142 @@
+---
+title: "Your numbers"
+subtitle: "Life expectancy at your age, and your chances of reaching 80, 90, and 100"
+---
+
+```{ojs}
+//| echo: false
+import {eb, ebPlot} from "./js/eb_charts.js"
+import {colours} from "./js/site.js"
+lt = FileAttachment("data/processed/life_tables_site.csv").csv({typed: true})
+geos = ["Canada", ...Array.from(new Set(lt.map(d => d.geo))).filter(g => g !== "Canada").sort()]
+```
+
+Life expectancy at birth is only one number in a life table. This page looks up the rest: how many more years people of your age and sex lived on average in 2024, and the chance of reaching some milestone ages. Pick your age, sex, and province.
+
+```{ojs}
+//| echo: false
+viewof age = Inputs.range([0, 100], {value: 40, step: 1, label: "Your age"})
+viewof sexN = Inputs.radio(["Females", "Males", "Both sexes"], {value: "Females", label: "Sex"})
+viewof geoN = Inputs.select(geos, {value: "Canada", label: "Province"})
+```
+
+```{ojs}
+//| echo: false
+// Rows of the chosen life table, indexed by age
+tableFor = (year) => {
+  const rows = lt.filter(d => d.geo === geoN && d.sex === sexN && d.year === year).sort((a, b) => a.age - b.age)
+  return new Map(rows.map(d => [d.age, d]))
+}
+t19 = tableFor(2019)
+t21 = tableFor(2021)
+t24 = tableFor(2024)
+// Chance of surviving from your age to a target age (conditional on being alive now)
+pSurvive = (t, target) => target <= age ? 1 : t.get(target).lx / t.get(age).lx
+// Median age at death for people your age: age where survival falls to one half
+medianAge = (t) => {
+  const l0 = t.get(age).lx
+  for (let a = age + 1; a <= 110; a++) {
+    const p = t.get(a).lx / l0
+    if (p <= 0.5) {
+      const pPrev = t.get(a - 1).lx / l0
+      return (a - 1) + (pPrev - 0.5) / (pPrev - p)
+    }
+  }
+  return 110
+}
+who = sexN === "Both sexes" ? "people" : sexN.toLowerCase()
+place = geoN === "Canada" ? "Canada" : geoN
+```
+
+```{ojs}
+//| echo: false
+{
+  const e = y => y.get(age).ex
+  const card = (year, t, main) => html`<div class="you-card ${main ? "main" : ""}">
+    <div class="you-year">${year}</div>
+    <div class="you-num">${e(t).toFixed(1)}</div>
+    <div class="you-sub">more years, to about age ${Math.round(age + e(t))}</div>
+  </div>`
+  return html`<div class="you-lead">At age ${age}, ${who} in ${place} had a life expectancy of
+      <strong>${e(t24).toFixed(1)} more years</strong> in 2024. Half of them would reach at least age
+      <strong>${Math.floor(medianAge(t24))}</strong>.</div>
+    <div class="you-cards">${card(2024, t24, true)}${card(2021, t21, false)}${card(2019, t19, false)}</div>`
+}
+```
+
+## Chances of reaching 80, 90, and 100
+
+Out of 100 people of your age and sex, how many would reach each age if 2024 death rates stayed the same for the rest of their lives?
+
+```{ojs}
+//| echo: false
+{
+  const grid = (target) => {
+    const n = Math.round(100 * pSurvive(t24, target))
+    const past = age >= target
+    const s = 20, gap = 4, w = 10 * (s + gap)
+    const person = (i) => {
+      const col = i % 10, row = 9 - Math.floor(i / 10)
+      const x = col * (s + gap), y = row * (s + gap)
+      const on = past || i < n
+      const fill = on ? colours.red : colours.light
+      return `<g transform="translate(${x},${y})">
+        <circle cx="${s / 2}" cy="4.5" r="4" fill="${fill}" stroke="${eb.ink}" stroke-width="${on ? 1.2 : 0.6}"/>
+        <path d="M${s / 2 - 6.5},${s} v-5 a6.5,6 0 0 1 13,0 v5 z" fill="${fill}" stroke="${eb.ink}" stroke-width="${on ? 1.2 : 0.6}"/></g>`
+    }
+    const svg = `<svg viewBox="-1 -1 ${w + 2} ${w + 2}" width="${w}" style="max-width:100%;height:auto" role="img"
+      aria-label="${past ? "Already past " + target : n + " out of 100 reach " + target}">
+      ${d3.range(100).map(person).join("")}</svg>`
+    return html`<div class="you-grid">
+      <div class="you-grid-head">Reach ${target}</div>
+      ${past ? html`<div class="you-grid-num">Already there</div>` : html`<div class="you-grid-num">${n} <span>in 100</span></div>`}
+      <div>${html([svg])}</div>
+      <div class="you-grid-note">${past ? "" : `2019: ${Math.round(100 * pSurvive(t19, target))} in 100`}</div>
+    </div>`
+  }
+  return html`<div class="you-grids">${grid(80)}${grid(90)}${grid(100)}</div>`
+}
+```
+
+## Your survival curve
+
+The share of people of your age and sex still alive at each later age, using 2024 and 2019 death rates.
+
+```{ojs}
+//| echo: false
+{
+  const curve = (t, year) => d3.range(age, 111).map(a => ({a, p: t.get(a).lx / t.get(age).lx, year}))
+  const rows = [...curve(t19, "2019"), ...curve(t24, "2024")]
+  const med = medianAge(t24)
+  return ebPlot(Plot, {
+    width: Math.min(width, 800), height: 340, marginLeft: 48, marginRight: 50,
+    x: {label: "Age", domain: [age, 110]},
+    y: {label: "Still alive (%)", domain: [0, 1], tickFormat: d => Math.round(d * 100), grid: true},
+    marks: [
+      Plot.areaY(rows.filter(d => d.year === "2024"), {x: "a", y: "p", fill: colours.light, fillOpacity: 0.7}),
+      Plot.lineY(rows.filter(d => d.year === "2024"), {x: "a", y: "p", stroke: colours.red, strokeWidth: 2.5}),
+      Plot.lineY(rows.filter(d => d.year === "2019"), {x: "a", y: "p", stroke: eb.ink, strokeWidth: 1.5, strokeDasharray: "5,4"}),
+      Plot.ruleY([0.5], {stroke: eb.muted, strokeDasharray: "3,3"}),
+      Plot.dot([{a: med, p: 0.5}], {x: "a", y: "p", r: 5, fill: eb.white, stroke: eb.ink, strokeWidth: 2}),
+      Plot.text([{a: med, p: 0.5}], {x: "a", y: "p", text: d => `Half reach ${Math.floor(d.a)}`, dx: 8, dy: -10, textAnchor: "start", fontWeight: 700, fill: eb.ink}),
+      Plot.tip(rows.filter(d => d.year === "2024"), Plot.pointerX({x: "a", y: "p",
+        title: d => `Age ${d.a}: ${(100 * d.p).toFixed(1)}% still alive (2024 rates)`}))
+    ]
+  })
+}
+```
+
+```{=html}
+<div class="legend-row">
+  <span><i style="background:#E0002B;height:6px;width:22px"></i>2024 death rates</span>
+  <span><i style="background:repeating-linear-gradient(90deg,#111 0 5px,transparent 5px 9px);height:2px;width:22px;border:none"></i>2019 death rates (dashed; the two lines are close)</span>
+</div>
+```
+
+::: {.callout-note appearance="simple"}
+## What these numbers mean, and don't
+
+These are **period** life tables: they show what would happen to a group of people if the death rates of one year never changed for the rest of their lives. If death rates keep falling, as they have for most of the past century, people will on average live longer than these numbers suggest. They describe averages for a whole population, not any one person's prospects, which depend on health, income, where you live, and much more. 2024 values are preliminary.
+
+Source: Statistics Canada, table 13-10-0837-01, single-year complete life tables. Prince Edward Island and the territories are not in this table.
+:::

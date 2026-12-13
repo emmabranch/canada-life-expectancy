@@ -1,0 +1,155 @@
+"comparison","sex","cause_group","proportional","injury_targeted","main","range_low","range_high"
+"2019 to 2021","Both sexes","Accidental poisoning",-0.3066,-0.3831,-0.2441,-0.3831,-0.2441
+"2019 to 2021","Both sexes","All other causes",-0.1581,-0.1129,-0.0792,-0.1581,-0.0792
+"2019 to 2021","Both sexes","COVID-19",-0.5276,-0.5161,-0.5092,-0.5276,-0.5092
+"2019 to 2021","Both sexes","Cancers",0.02,0.0609,0.0779,0.02,0.0779
+"2019 to 2021","Both sexes","Cerebrovascular diseases",0.0221,0.0257,0.0276,0.0221,0.0276
+"2019 to 2021","Both sexes","Chronic lower respiratory diseases",0.0792,0.0809,0.0824,0.0792,0.0824
+"2019 to 2021","Both sexes","Dementia and Alzheimer's disease",0.071,0.0712,0.0742,0.071,0.0742
+"2019 to 2021","Both sexes","Diabetes",-0.01,-0.0059,-0.0045,-0.01,-0.0045
+"2019 to 2021","Both sexes","Heart diseases",-0.0162,0.0032,0.012,-0.0162,0.012
+"2019 to 2021","Both sexes","Ill-defined causes",0,0,-0.3141,-0.3141,0
+"2019 to 2021","Both sexes","Influenza, pneumonia, and other acute lower respiratory infections",0.1074,0.1083,0.1075,0.1074,0.1083
+"2019 to 2021","Both sexes","Other circulatory diseases",-0.0032,-0.0016,-8e-04,-0.0032,-8e-04
+"2019 to 2021","Both sexes","Other unintentional injuries",-0.0472,-0.0755,-0.0231,-0.0755,-0.0231
+"2019 to 2021","Both sexes","Suicide",0.0262,0.0018,0.0502,0.0018,0.0502
+"2019 to 2021","Females","Accidental poisoning",-0.1625,-0.212,-0.1304,-0.212,-0.1304
+"2019 to 2021","Females","All other causes",-0.0848,-0.0576,-0.0312,-0.0848,-0.0312
+"2019 to 2021","Females","COVID-19",-0.4671,-0.4601,-0.4534,-0.4671,-0.4534
+"2019 to 2021","Females","Cancers",-0.0212,0.0132,0.0272,-0.0212,0.0272
+"2019 to 2021","Females","Cerebrovascular diseases",0.032,0.0344,0.0362,0.032,0.0362
+"2019 to 2021","Females","Chronic lower respiratory diseases",0.0984,0.0993,0.1002,0.0984,0.1002
+"2019 to 2021","Females","Dementia and Alzheimer's disease",0.0929,0.0931,0.0962,0.0929,0.0962
+"2019 to 2021","Females","Diabetes",-0.0169,-0.0146,-0.0133,-0.0169,-0.0133
+"2019 to 2021","Females","Heart diseases",0.0232,0.0314,0.0379,0.0232,0.0379
+"2019 to 2021","Females","Ill-defined causes",0,0,-0.2011,-0.2011,0
+"2019 to 2021","Females","Influenza, pneumonia, and other acute lower respiratory infections",0.1294,0.1296,0.1279,0.1279,0.1296
+"2019 to 2021","Females","Other circulatory diseases",-0.0017,-0.001,-3e-04,-0.0017,-3e-04
+"2019 to 2021","Females","Other unintentional injuries",-0.0346,-0.0525,-0.0213,-0.0525,-0.0213
+"2019 to 2021","Females","Suicide",0.0075,-0.0085,0.0201,-0.0085,0.0201
+"2019 to 2021","Males","Accidental poisoning",-0.4329,-0.5301,-0.3423,-0.5301,-0.3423
+"2019 to 2021","Males","All other causes",-0.2178,-0.1575,-0.1173,-0.2178,-0.1173
+"2019 to 2021","Males","COVID-19",-0.5648,-0.5493,-0.5426,-0.5648,-0.5426
+"2019 to 2021","Males","Cancers",0.0659,0.1072,0.1262,0.0659,0.1262
+"2019 to 2021","Males","Cerebrovascular diseases",0.012,0.0165,0.0185,0.012,0.0185
+"2019 to 2021","Males","Chronic lower respiratory diseases",0.0609,0.0633,0.0653,0.0609,0.0653
+"2019 to 2021","Males","Dementia and Alzheimer's disease",0.0472,0.0474,0.0501,0.0472,0.0501
+"2019 to 2021","Males","Diabetes",-0.0035,0.0022,0.0037,-0.0035,0.0037
+"2019 to 2021","Males","Heart diseases",-0.0501,-0.0191,-0.0082,-0.0501,-0.0082
+"2019 to 2021","Males","Ill-defined causes",0,0,-0.4104,-0.4104,0
+"2019 to 2021","Males","Influenza, pneumonia, and other acute lower respiratory infections",0.0847,0.086,0.0861,0.0847,0.0861
+"2019 to 2021","Males","Other circulatory diseases",-0.0044,-0.0018,-9e-04,-0.0044,-9e-04
+"2019 to 2021","Males","Other unintentional injuries",-0.0575,-0.094,-0.0232,-0.094,-0.0232
+"2019 to 2021","Males","Suicide",0.0419,0.0107,0.0765,0.0107,0.0765
+"2019 to 2024","Both sexes","Accidental poisoning",-0.1927,-0.2937,-0.1184,-0.2937,-0.1184
+"2019 to 2024","Both sexes","All other causes",-0.1928,-0.1279,-0.0767,-0.1928,-0.0767
+"2019 to 2024","Both sexes","COVID-19",-0.1482,-0.1467,-0.1433,-0.1482,-0.1433
+"2019 to 2024","Both sexes","Cancers",0.1583,0.2235,0.2562,0.1583,0.2562
+"2019 to 2024","Both sexes","Cerebrovascular diseases",0.0498,0.056,0.0595,0.0498,0.0595
+"2019 to 2024","Both sexes","Chronic lower respiratory diseases",0.0443,0.0477,0.052,0.0443,0.052
+"2019 to 2024","Both sexes","Dementia and Alzheimer's disease",0.0365,0.037,0.0448,0.0365,0.0448
+"2019 to 2024","Both sexes","Diabetes",0.0288,0.035,0.0369,0.0288,0.0369
+"2019 to 2024","Both sexes","Heart diseases",0.0667,0.0938,0.1115,0.0667,0.1115
+"2019 to 2024","Both sexes","Ill-defined causes",0,0,-0.4494,-0.4494,0
+"2019 to 2024","Both sexes","Influenza, pneumonia, and other acute lower respiratory infections",0.0011,0.0061,0.0086,0.0011,0.0086
+"2019 to 2024","Both sexes","Other circulatory diseases",0.0165,0.0185,0.0197,0.0165,0.0197
+"2019 to 2024","Both sexes","Other unintentional injuries",-0.0156,-0.055,0.0184,-0.055,0.0184
+"2019 to 2024","Both sexes","Suicide",0.0602,0.0188,0.0931,0.0188,0.0931
+"2019 to 2024","Females","Accidental poisoning",-0.1148,-0.1896,-0.0734,-0.1896,-0.0734
+"2019 to 2024","Females","All other causes",-0.2011,-0.155,-0.1124,-0.2011,-0.1124
+"2019 to 2024","Females","COVID-19",-0.1396,-0.1385,-0.1354,-0.1396,-0.1354
+"2019 to 2024","Females","Cancers",0.1067,0.1613,0.1871,0.1067,0.1871
+"2019 to 2024","Females","Cerebrovascular diseases",0.0714,0.0754,0.0781,0.0714,0.0781
+"2019 to 2024","Females","Chronic lower respiratory diseases",0.0353,0.0376,0.0412,0.0353,0.0412
+"2019 to 2024","Females","Dementia and Alzheimer's disease",0.03,0.0304,0.0397,0.03,0.0397
+"2019 to 2024","Females","Diabetes",0.0312,0.0344,0.0358,0.0312,0.0358
+"2019 to 2024","Females","Heart diseases",0.0935,0.1055,0.1183,0.0935,0.1183
+"2019 to 2024","Females","Ill-defined causes",0,0,-0.3107,-0.3107,0
+"2019 to 2024","Females","Influenza, pneumonia, and other acute lower respiratory infections",0.0053,0.0091,0.0107,0.0053,0.0107
+"2019 to 2024","Females","Other circulatory diseases",0.0126,0.0134,0.0144,0.0126,0.0144
+"2019 to 2024","Females","Other unintentional injuries",-0.0136,-0.0381,0.0038,-0.0381,0.0038
+"2019 to 2024","Females","Suicide",0.0191,-0.0098,0.0387,-0.0098,0.0387
+"2019 to 2024","Males","Accidental poisoning",-0.2609,-0.3823,-0.1555,-0.3823,-0.1555
+"2019 to 2024","Males","All other causes",-0.1735,-0.0934,-0.0351,-0.1735,-0.0351
+"2019 to 2024","Males","COVID-19",-0.1503,-0.1487,-0.1452,-0.1503,-0.1452
+"2019 to 2024","Males","Cancers",0.219,0.2863,0.3237,0.219,0.3237
+"2019 to 2024","Males","Cerebrovascular diseases",0.0279,0.0358,0.0399,0.0279,0.0399
+"2019 to 2024","Males","Chronic lower respiratory diseases",0.0533,0.0575,0.062,0.0533,0.062
+"2019 to 2024","Males","Dementia and Alzheimer's disease",0.0383,0.0389,0.045,0.0383,0.045
+"2019 to 2024","Males","Diabetes",0.0267,0.0357,0.0382,0.0267,0.0382
+"2019 to 2024","Males","Heart diseases",0.0438,0.0869,0.1092,0.0438,0.1092
+"2019 to 2024","Males","Ill-defined causes",0,0,-0.5664,-0.5664,0
+"2019 to 2024","Males","Influenza, pneumonia, and other acute lower respiratory infections",-0.0018,0.0039,0.0072,-0.0018,0.0072
+"2019 to 2024","Males","Other circulatory diseases",0.0196,0.0228,0.0243,0.0196,0.0243
+"2019 to 2024","Males","Other unintentional injuries",-0.0153,-0.0656,0.034,-0.0656,0.034
+"2019 to 2024","Males","Suicide",0.0962,0.0452,0.1417,0.0452,0.1417
+"2021 to 2024","Both sexes","Accidental poisoning",0.1154,0.0917,0.1266,0.0917,0.1266
+"2021 to 2024","Both sexes","All other causes",-0.0327,-0.0136,0.0035,-0.0327,0.0035
+"2021 to 2024","Both sexes","COVID-19",0.3838,0.3737,0.3701,0.3701,0.3838
+"2021 to 2024","Both sexes","Cancers",0.1362,0.1599,0.1751,0.1362,0.1751
+"2021 to 2024","Both sexes","Cerebrovascular diseases",0.0269,0.0294,0.0309,0.0269,0.0309
+"2021 to 2024","Both sexes","Chronic lower respiratory diseases",-0.036,-0.0343,-0.0316,-0.036,-0.0316
+"2021 to 2024","Both sexes","Dementia and Alzheimer's disease",-0.0357,-0.0354,-0.0307,-0.0357,-0.0307
+"2021 to 2024","Both sexes","Diabetes",0.0385,0.0405,0.041,0.0385,0.041
+"2021 to 2024","Both sexes","Heart diseases",0.0819,0.0893,0.0979,0.0819,0.0979
+"2021 to 2024","Both sexes","Ill-defined causes",0,0,-0.1312,-0.1312,0
+"2021 to 2024","Both sexes","Influenza, pneumonia, and other acute lower respiratory infections",-0.1072,-0.103,-0.0998,-0.1072,-0.0998
+"2021 to 2024","Both sexes","Other circulatory diseases",0.0196,0.0199,0.0204,0.0196,0.0204
+"2021 to 2024","Both sexes","Other unintentional injuries",0.0321,0.0213,0.0416,0.0213,0.0416
+"2021 to 2024","Both sexes","Suicide",0.0335,0.0168,0.0422,0.0168,0.0422
+"2021 to 2024","Females","Accidental poisoning",0.0481,0.0231,0.0572,0.0231,0.0572
+"2021 to 2024","Females","All other causes",-0.1158,-0.0971,-0.081,-0.1158,-0.081
+"2021 to 2024","Females","COVID-19",0.33,0.3241,0.3204,0.3204,0.33
+"2021 to 2024","Females","Cancers",0.1272,0.1473,0.1589,0.1272,0.1589
+"2021 to 2024","Females","Cerebrovascular diseases",0.0392,0.0407,0.0417,0.0392,0.0417
+"2021 to 2024","Females","Chronic lower respiratory diseases",-0.0637,-0.0623,-0.0596,-0.0637,-0.0596
+"2021 to 2024","Females","Dementia and Alzheimer's disease",-0.0638,-0.0636,-0.0574,-0.0638,-0.0574
+"2021 to 2024","Females","Diabetes",0.0481,0.0489,0.049,0.0481,0.049
+"2021 to 2024","Females","Heart diseases",0.0701,0.0738,0.08,0.0701,0.08
+"2021 to 2024","Females","Ill-defined causes",0,0,-0.1083,-0.1083,0
+"2021 to 2024","Females","Influenza, pneumonia, and other acute lower respiratory infections",-0.1249,-0.1213,-0.118,-0.1249,-0.118
+"2021 to 2024","Females","Other circulatory diseases",0.0143,0.0144,0.0148,0.0143,0.0148
+"2021 to 2024","Females","Other unintentional injuries",0.0211,0.0145,0.0251,0.0145,0.0251
+"2021 to 2024","Females","Suicide",0.0115,-0.0013,0.0185,-0.0013,0.0185
+"2021 to 2024","Males","Accidental poisoning",0.1751,0.1525,0.1886,0.1525,0.1886
+"2021 to 2024","Males","All other causes",0.0475,0.0662,0.0836,0.0475,0.0836
+"2021 to 2024","Males","COVID-19",0.4225,0.4086,0.4052,0.4052,0.4225
+"2021 to 2024","Males","Cancers",0.1481,0.1733,0.1909,0.1481,0.1909
+"2021 to 2024","Males","Cerebrovascular diseases",0.0148,0.0182,0.0201,0.0148,0.0201
+"2021 to 2024","Males","Chronic lower respiratory diseases",-0.0099,-0.0082,-0.0057,-0.0099,-0.0057
+"2021 to 2024","Males","Dementia and Alzheimer's disease",-0.0108,-0.0104,-0.0073,-0.0108,-0.0073
+"2021 to 2024","Males","Diabetes",0.0295,0.0328,0.0337,0.0295,0.0337
+"2021 to 2024","Males","Heart diseases",0.0926,0.1041,0.1148,0.0926,0.1148
+"2021 to 2024","Males","Ill-defined causes",0,0,-0.148,-0.148,0
+"2021 to 2024","Males","Influenza, pneumonia, and other acute lower respiratory infections",-0.0877,-0.0834,-0.0802,-0.0877,-0.0802
+"2021 to 2024","Males","Other circulatory diseases",0.0236,0.0241,0.0247,0.0236,0.0247
+"2021 to 2024","Males","Other unintentional injuries",0.0429,0.0298,0.0573,0.0298,0.0573
+"2021 to 2024","Males","Suicide",0.0531,0.034,0.0637,0.034,0.0637
+"Sex gap 2019","Female minus male","Accidental poisoning",0.3152,0.3239,0.3001,0.3001,0.3239
+"Sex gap 2019","Female minus male","All other causes",0.8193,0.8082,0.8076,0.8076,0.8193
+"Sex gap 2019","Female minus male","COVID-19",0,0,0,0,0
+"Sex gap 2019","Female minus male","Cancers",0.9293,0.9246,0.9166,0.9166,0.9293
+"Sex gap 2019","Female minus male","Cerebrovascular diseases",0.0688,0.0681,0.0686,0.0681,0.0688
+"Sex gap 2019","Female minus male","Chronic lower respiratory diseases",0.1167,0.1163,0.1157,0.1157,0.1167
+"Sex gap 2019","Female minus male","Dementia and Alzheimer's disease",-0.0535,-0.0535,-0.0492,-0.0535,-0.0492
+"Sex gap 2019","Female minus male","Diabetes",0.1427,0.1411,0.1405,0.1405,0.1427
+"Sex gap 2019","Female minus male","Heart diseases",1.0856,1.0753,1.0721,1.0721,1.0856
+"Sex gap 2019","Female minus male","Ill-defined causes",0,0,0.081,0,0.081
+"Sex gap 2019","Female minus male","Influenza, pneumonia, and other acute lower respiratory infections",0.0738,0.0732,0.0736,0.0732,0.0738
+"Sex gap 2019","Female minus male","Other circulatory diseases",0.0717,0.0709,0.0709,0.0709,0.0717
+"Sex gap 2019","Female minus male","Other unintentional injuries",0.3208,0.3299,0.309,0.309,0.3299
+"Sex gap 2019","Female minus male","Suicide",0.3542,0.3669,0.3385,0.3385,0.3669
+"Sex gap 2024","Female minus male","Accidental poisoning",0.4814,0.5478,0.3954,0.3954,0.5478
+"Sex gap 2024","Female minus male","All other causes",0.8476,0.7959,0.7711,0.7711,0.8476
+"Sex gap 2024","Female minus male","COVID-19",0.0787,0.0782,0.0762,0.0762,0.0787
+"Sex gap 2024","Female minus male","Cancers",0.7823,0.7574,0.729,0.729,0.7823
+"Sex gap 2024","Female minus male","Cerebrovascular diseases",0.0851,0.0798,0.0777,0.0777,0.0851
+"Sex gap 2024","Female minus male","Chronic lower respiratory diseases",0.0761,0.0733,0.0705,0.0705,0.0761
+"Sex gap 2024","Female minus male","Dementia and Alzheimer's disease",-0.0864,-0.0867,-0.0828,-0.0867,-0.0828
+"Sex gap 2024","Female minus male","Diabetes",0.1375,0.1293,0.1268,0.1268,0.1375
+"Sex gap 2024","Female minus male","Heart diseases",1.1114,1.0665,1.0474,1.0474,1.1114
+"Sex gap 2024","Female minus male","Ill-defined causes",0,0,0.4044,0,0.4044
+"Sex gap 2024","Female minus male","Influenza, pneumonia, and other acute lower respiratory infections",0.077,0.0739,0.0718,0.0718,0.077
+"Sex gap 2024","Female minus male","Other circulatory diseases",0.0573,0.0538,0.0529,0.0529,0.0573
+"Sex gap 2024","Female minus male","Other unintentional injuries",0.339,0.3783,0.291,0.291,0.3783
+"Sex gap 2024","Female minus male","Suicide",0.2711,0.3104,0.2266,0.2266,0.3104

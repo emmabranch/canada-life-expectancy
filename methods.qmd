@@ -1,0 +1,137 @@
+---
+title: "Methods"
+subtitle: "Data, definitions, statistical methods, and limitations"
+---
+
+## Data sources
+
+- **Life tables.** Statistics Canada, [table 13-10-0837-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310083701), single-year complete life tables for Canada and nine provinces, 1980 to 2024, ages 0 to 110 and over. Prince Edward Island and the territories are not in this table.
+- **Deaths by cause.** Statistics Canada, [table 13-10-0392-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310039201), deaths and age-specific mortality rates by selected grouped causes, Canada, 2000 to 2024, in 20 age groups (under 1, 1 to 4, five-year groups, and 90 and over).
+
+Both tables were downloaded in December 2026 with the cansim R package. Statistics Canada released the 2024 data on 13 January 2026, and they are preliminary. Both tables are used under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence).
+
+## Cause groups
+
+The 142 nested causes in table 13-10-0392-01 were combined into 14 mutually exclusive groups that add up to all deaths in every year, sex, and age group.
+
+| Group | Statistics Canada causes | ICD-10 codes (verify) |
+|---|---|---|
+| Cancers | Malignant neoplasms | C00–C97 |
+| Heart diseases | Diseases of heart | I00–I09, I11, I13, I20–I51 |
+| Stroke (cerebrovascular diseases) | Cerebrovascular diseases | I60–I69 |
+| Other circulatory diseases | Major cardiovascular diseases, minus heart and cerebrovascular | Rest of I00–I78 |
+| COVID-19 | COVID-19 | U07.1, U07.2 |
+| Influenza and pneumonia | Influenza and pneumonia; other acute lower respiratory infections | J09–J18, J20–J22 |
+| Chronic lung diseases | Chronic lower respiratory diseases | J40–J47 |
+| Dementia and Alzheimer's | Dementia; Alzheimer's disease | F01, F03, G30 |
+| Diabetes | Diabetes mellitus | E10–E14 |
+| Accidental poisoning | Accidental poisoning and exposure to noxious substances | X40–X49 |
+| Other unintentional injuries | Accidents (unintentional injuries), minus accidental poisoning | V01–X39, X50–X59, Y85–Y86 |
+| Suicide | Intentional self-harm | X60–X84, Y87.0 |
+| Ill-defined causes | Symptoms, signs, and abnormal findings, not elsewhere classified | R00–R99 |
+| All other causes | Everything else | |
+
+: {.striped}
+
+Ill-defined causes were kept as their own group because they rose from 4,241 deaths in 2019 to 12,683 in 2024. Statistics Canada notes that this chapter includes deaths still under investigation by a coroner or medical examiner (verify).
+
+## Life tables
+
+**Age decomposition and provinces** use Statistics Canada's published single-year life tables directly.
+
+**Cause decomposition** needs age- and cause-specific death rates, which are published only in the 20 age groups of table 13-10-0392-01. For this, an abridged life table was built from those rates. The average years lived in the first year of life (a0) used Coale–Demeny coefficients (Preston, Heuveline, and Guillot 2001), with the mean of the female and male values for both sexes combined and for the sex gap, so that neither sex's formula is favoured. Ages 1 to 4 used 1.5 years, other closed age groups used half the interval, and the open age group (90 and over) used L = l / m. The abridged life expectancy at birth is 0.07 to 0.11 years higher than the published single-year values, so cause contributions sum to a slightly different total than the published change (for example, −0.09 rather than −0.06 years for 2019 to 2024).
+
+## Decomposition
+
+**Age (Arriaga).** The change in life expectancy at birth was split into contributions from each single year of age with Arriaga's (1984) method, using the published single-year life tables, then summed into age groups. This was done for Canada and for each of the nine provinces. Contributions sum to the published change within 0.01 years.
+
+**Age and cause (Horiuchi).** Contributions by age group and cause used the continuous decomposition of Horiuchi, Wilmoth, and Pletcher (2008), through the DemoDecomp R package, with 50 integration steps. Arriaga's method was tried first, but it splits each age group's contribution across causes in proportion to their change in death rates, which divides by the change in the all-cause rate. From 2019 to 2024 that change was close to zero at several ages, which made the cause shares unstable. Horiuchi's method does not divide by the change, and its contributions add up to the total within 0.004 years.
+
+**Comparisons.** 2019 to 2021 (the first two pandemic years), 2021 to 2024 (recovery), 2019 to 2024 (overall), and the female minus male difference in 2019 and 2024.
+
+## Uncertainty
+
+**Random variation.** 95% confidence intervals for the Horiuchi contributions came from 1,000 Monte Carlo simulations. In each run, every death count (by year, sex, age group, and cause group) was redrawn from a Poisson distribution with mean equal to the observed count, rates were recalculated, and the decomposition was rerun; the 2.5th and 97.5th percentiles form the interval (similar to Andreev and Shkolnikov 2010). The simulations used 20 integration steps to save time; results with 20 and 50 steps differed by at most 0.00002 years. These intervals cover random variation in death counts only, not changes in how deaths are coded.
+
+**Provincial changes.** The intervals for the change in each province's life expectancy combine Statistics Canada's published margins of error for the two years as if they were independent (the square root of the sum of squares). This is an approximation (verify).
+
+## Sensitivity analysis: ill-defined causes
+
+Deaths with an ill-defined cause were reassigned in two ways, and the Horiuchi decomposition was rerun each time:
+
+- **A. Proportional.** Within each year, sex, and age group, ill-defined deaths were shared among the other 13 groups in proportion to their deaths.
+- **B. Injury-targeted.** At ages 15 to 64, ill-defined deaths were shared only among accidental poisoning, other unintentional injuries, and suicide, the causes most often awaiting a coroner's finding. Other ages used method A. Infants were not targeted because ill-defined infant deaths include sudden infant death syndrome (R95).
+
+Results are reported as robust when the main analysis and both scenarios agree in direction. For 2019 to 2024, gains from cancers, heart diseases, and stroke, and losses from COVID-19 and accidental poisoning, were robust. Suicide and other unintentional injuries were not.
+
+## Other measures
+
+**Age-standardized mortality rates.** Direct standardization to the 2011 Canadian population (both sexes), with 95% confidence intervals from the gamma method (Fay and Feuer 1997). The 2011 standard population was derived from table 13-10-0392-01 itself (deaths divided by rates), so it may differ slightly from Statistics Canada's published standard (verify). Rate ratios compare 2021 and 2024 with 2019, with 95% confidence intervals from the log-normal approximation.
+
+**Years of life lost.** Deaths in each age group multiplied by remaining life expectancy at the midpoint of that age group, from the 2019 Canadian life table for the same sex. Rates are per 100,000 population.
+
+**Cause-deleted life tables and the What if? calculator.** Life expectancy with death rates from one or more causes changed by a chosen percentage at every age, from the abridged life table. This assumes the causes act independently (independent competing risks), so people saved from one cause face the same risks from every other cause as everyone else. The calculator shows the change from the abridged 2024 life table added to the published 2024 life expectancy. Ill-defined and all other causes stay at 2024 levels.
+
+**Lifespan variation.** Life disparity, e† (Vaupel and Canudas-Romo 2003), the average years of life lost at death, and Keyfitz's entropy (e† divided by life expectancy at birth), from the single-year life tables.
+
+**Your numbers.** Remaining life expectancy (ex) is read directly from the single-year life tables. The chance of reaching a later age is the ratio of survivors at that age to survivors at your age (lx), and the median age at death interpolates linearly where that ratio reaches one half. Chances are shown as icon arrays, which tend to be read more accurately than percentages (Galesic, Garcia-Retamero, and Gigerenzer 2009).
+
+## Checks
+
+- Age contributions from Arriaga's method sum to the published change in life expectancy within 0.01 years for every comparison, nationally and by province.
+- Horiuchi contributions add up to the change in abridged life expectancy within 0.004 years.
+- The 14 cause groups add up to all deaths in every year, sex, and age group, with no negative counts.
+- The totals of the three sensitivity scenarios are identical, as they should be, because reassigning deaths does not change all-cause death rates.
+- The What if? calculator in the browser reproduces the R results: for example, cancer death rates 50% lower in 2024 gives +1.52 years in both.
+
+## Limitations
+
+- **2024 data are preliminary.** Statistics Canada may revise them, especially the cause of death for deaths still under investigation.
+- **Coding changes, not just mortality.** The rise in ill-defined causes means injury causes, especially accidental poisoning and suicide, are probably undercounted in 2024 compared with 2019. The sensitivity analysis gives a range, not a correction.
+- **Abridged life tables.** Cause contributions come from 20 age groups rather than single years, which shifts totals by about 0.03 years compared with the published change.
+- **Underlying cause only.** Each death is counted under one underlying cause. Deaths with several contributing conditions, such as COVID-19 with dementia, are not split.
+- **Independent competing risks.** The What if? calculator and cause-deleted life tables assume causes are independent, which is unlikely to be exactly true.
+- **Provinces.** Cause-of-death data by age are not published by province, so provincial results cover age only. Prince Edward Island and the territories are not included. Smaller provinces have more year-to-year random variation.
+- **Period measures.** Life expectancy describes a hypothetical group living through one year's death rates, not what any generation will actually experience.
+- **No causal claims.** Decomposition describes where differences in death rates occurred. It does not explain why they occurred.
+
+## Reproducing the analysis
+
+All code is on [GitHub](https://github.com/emmabranch/canada-life-expectancy). From the project folder, in Terminal:
+
+```bash
+Rscript R/01_download.R                # download StatCan tables
+Rscript R/02_describe_tables.R         # table dimensions
+Rscript R/03_cause_groups.R            # 14 cause groups
+Rscript R/04_check_other_causes.R      # contents of "All other"
+Rscript R/05_arriaga.R                 # Arriaga by age
+Rscript R/06_horiuchi.R                # Horiuchi by age and cause
+Rscript R/07_illdefined_sensitivity.R  # sensitivity analysis
+Rscript R/08_confidence_intervals.R    # Monte Carlo CIs (slow)
+Rscript R/09_provinces.R               # provinces by age
+Rscript R/10_epi_measures.R            # ASMRs, YLL, e-dagger
+Rscript R/11_export_rates.R            # What if? rates
+Rscript R/12_site_tables.R             # site tables
+Rscript R/13_export_life_tables.R      # Your numbers tables
+quarto render
+```
+
+The analysis uses R with cansim, dplyr, tidyr, DemoDecomp, and parallel. The site uses Quarto with Observable JS and Observable Plot.
+
+## References
+
+Andreev EM, Shkolnikov VM. Spreadsheet for calculation of confidence limits for any life table or healthy-life table quantity. MPIDR Technical Report 2010-005. Rostock: Max Planck Institute for Demographic Research; 2010.
+
+Arriaga EE. Measuring and explaining the change in life expectancies. *Demography*. 1984;21(1):83–96.
+
+Fay MP, Feuer EJ. Confidence intervals for directly standardized rates: a method based on the gamma distribution. *Statistics in Medicine*. 1997;16(7):791–801.
+
+Galesic M, Garcia-Retamero R, Gigerenzer G. Using icon arrays to communicate medical risks: overcoming low numeracy. *Health Psychology*. 2009;28(2):210–216.
+
+Horiuchi S, Wilmoth JR, Pletcher SD. A decomposition method based on a model of continuous change. *Demography*. 2008;45(4):785–801.
+
+Preston SH, Heuveline P, Guillot M. *Demography: Measuring and Modeling Population Processes*. Oxford: Blackwell; 2001.
+
+Riffe T. DemoDecomp: decompose demographic functions. R package. CRAN.
+
+Vaupel JW, Canudas-Romo V. Decomposing change in life expectancy: a bouquet of formulas in honor of Nathan Keyfitz's 90th birthday. *Demography*. 2003;40(2):201–216.

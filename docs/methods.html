@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Methods – Where the years went</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./images/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-07e23dae4c3757ea2bcd5d8a79ca1ee5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5f01bba33824b5d5229f49c088bb692d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-05f5301958257c9f758e69c7143e520f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5f01bba33824b5d5229f49c088bb692d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./images/motif.svg" alt="" class="navbar-logo light-content">
+    <img src="./images/motif.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Where the years went</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./causes.html"> 
+<span class="menu-text">Causes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./ages.html"> 
+<span class="menu-text">Ages</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./sex-gap.html"> 
+<span class="menu-text">Sex gap</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./provinces.html"> 
+<span class="menu-text">Provinces</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./your-numbers.html"> 
+<span class="menu-text">Your numbers</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./methods.html" aria-current="page"> 
+<span class="menu-text">Methods</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./resources.html"> 
+<span class="menu-text">Resources</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/emmabranch/canada-life-expectancy"> <i class="bi bi-github" role="img" aria-label="Code on GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Methods</h1>
+<p class="subtitle lead">Data, definitions, statistical methods, and limitations</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="data-sources" class="level2">
+<h2 class="anchored" data-anchor-id="data-sources">Data sources</h2>
+<ul>
+<li><strong>Life tables.</strong> Statistics Canada, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310083701">table 13-10-0837-01</a>, single-year complete life tables for Canada and nine provinces, 1980 to 2024, ages 0 to 110 and over. Prince Edward Island and the territories are not in this table.</li>
+<li><strong>Deaths by cause.</strong> Statistics Canada, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310039201">table 13-10-0392-01</a>, deaths and age-specific mortality rates by selected grouped causes, Canada, 2000 to 2024, in 20 age groups (under 1, 1 to 4, five-year groups, and 90 and over).</li>
+</ul>
+<p>Both tables were downloaded in December 2026 with the cansim R package. Statistics Canada released the 2024 data on 13 January 2026, and they are preliminary. Both tables are used under the <a href="https://www.statcan.gc.ca/en/terms-conditions/open-licence">Statistics Canada Open Licence</a>.</p>
+</section>
+<section id="cause-groups" class="level2">
+<h2 class="anchored" data-anchor-id="cause-groups">Cause groups</h2>
+<p>The 142 nested causes in table 13-10-0392-01 were combined into 14 mutually exclusive groups that add up to all deaths in every year, sex, and age group.</p>
+<table class="table-striped caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Statistics Canada causes</th>
+<th>ICD-10 codes (verify)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cancers</td>
+<td>Malignant neoplasms</td>
+<td>C00–C97</td>
+</tr>
+<tr class="even">
+<td>Heart diseases</td>
+<td>Diseases of heart</td>
+<td>I00–I09, I11, I13, I20–I51</td>
+</tr>
+<tr class="odd">
+<td>Stroke (cerebrovascular diseases)</td>
+<td>Cerebrovascular diseases</td>
+<td>I60–I69</td>
+</tr>
+<tr class="even">
+<td>Other circulatory diseases</td>
+<td>Major cardiovascular diseases, minus heart and cerebrovascular</td>
+<td>Rest of I00–I78</td>
+</tr>
+<tr class="odd">
+<td>COVID-19</td>
+<td>COVID-19</td>
+<td>U07.1, U07.2</td>
+</tr>
+<tr class="even">
+<td>Influenza and pneumonia</td>
+<td>Influenza and pneumonia; other acute lower respiratory infections</td>
+<td>J09–J18, J20–J22</td>
+</tr>
+<tr class="odd">
+<td>Chronic lung diseases</td>
+<td>Chronic lower respiratory diseases</td>
+<td>J40–J47</td>
+</tr>
+<tr class="even">
+<td>Dementia and Alzheimer’s</td>
+<td>Dementia; Alzheimer’s disease</td>
+<td>F01, F03, G30</td>
+</tr>
+<tr class="odd">
+<td>Diabetes</td>
+<td>Diabetes mellitus</td>
+<td>E10–E14</td>
+</tr>
+<tr class="even">
+<td>Accidental poisoning</td>
+<td>Accidental poisoning and exposure to noxious substances</td>
+<td>X40–X49</td>
+</tr>
+<tr class="odd">
+<td>Other unintentional injuries</td>
+<td>Accidents (unintentional injuries), minus accidental poisoning</td>
+<td>V01–X39, X50–X59, Y85–Y86</td>
+</tr>
+<tr class="even">
+<td>Suicide</td>
+<td>Intentional self-harm</td>
+<td>X60–X84, Y87.0</td>
+</tr>
+<tr class="odd">
+<td>Ill-defined causes</td>
+<td>Symptoms, signs, and abnormal findings, not elsewhere classified</td>
+<td>R00–R99</td>
+</tr>
+<tr class="even">
+<td>All other causes</td>
+<td>Everything else</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Ill-defined causes were kept as their own group because they rose from 4,241 deaths in 2019 to 12,683 in 2024. Statistics Canada notes that this chapter includes deaths still under investigation by a coroner or medical examiner (verify).</p>
+</section>
+<section id="life-tables" class="level2">
+<h2 class="anchored" data-anchor-id="life-tables">Life tables</h2>
+<p><strong>Age decomposition and provinces</strong> use Statistics Canada’s published single-year life tables directly.</p>
+<p><strong>Cause decomposition</strong> needs age- and cause-specific death rates, which are published only in the 20 age groups of table 13-10-0392-01. For this, an abridged life table was built from those rates. The average years lived in the first year of life (a0) used Coale–Demeny coefficients (Preston, Heuveline, and Guillot 2001), with the mean of the female and male values for both sexes combined and for the sex gap, so that neither sex’s formula is favoured. Ages 1 to 4 used 1.5 years, other closed age groups used half the interval, and the open age group (90 and over) used L = l / m. The abridged life expectancy at birth is 0.07 to 0.11 years higher than the published single-year values, so cause contributions sum to a slightly different total than the published change (for example, −0.09 rather than −0.06 years for 2019 to 2024).</p>
+</section>
+<section id="decomposition" class="level2">
+<h2 class="anchored" data-anchor-id="decomposition">Decomposition</h2>
+<p><strong>Age (Arriaga).</strong> The change in life expectancy at birth was split into contributions from each single year of age with Arriaga’s (1984) method, using the published single-year life tables, then summed into age groups. This was done for Canada and for each of the nine provinces. Contributions sum to the published change within 0.01 years.</p>
+<p><strong>Age and cause (Horiuchi).</strong> Contributions by age group and cause used the continuous decomposition of Horiuchi, Wilmoth, and Pletcher (2008), through the DemoDecomp R package, with 50 integration steps. Arriaga’s method was tried first, but it splits each age group’s contribution across causes in proportion to their change in death rates, which divides by the change in the all-cause rate. From 2019 to 2024 that change was close to zero at several ages, which made the cause shares unstable. Horiuchi’s method does not divide by the change, and its contributions add up to the total within 0.004 years.</p>
+<p><strong>Comparisons.</strong> 2019 to 2021 (the first two pandemic years), 2021 to 2024 (recovery), 2019 to 2024 (overall), and the female minus male difference in 2019 and 2024.</p>
+</section>
+<section id="uncertainty" class="level2">
+<h2 class="anchored" data-anchor-id="uncertainty">Uncertainty</h2>
+<p><strong>Random variation.</strong> 95% confidence intervals for the Horiuchi contributions came from 1,000 Monte Carlo simulations. In each run, every death count (by year, sex, age group, and cause group) was redrawn from a Poisson distribution with mean equal to the observed count, rates were recalculated, and the decomposition was rerun; the 2.5th and 97.5th percentiles form the interval (similar to Andreev and Shkolnikov 2010). The simulations used 20 integration steps to save time; results with 20 and 50 steps differed by at most 0.00002 years. These intervals cover random variation in death counts only, not changes in how deaths are coded.</p>
+<p><strong>Provincial changes.</strong> The intervals for the change in each province’s life expectancy combine Statistics Canada’s published margins of error for the two years as if they were independent (the square root of the sum of squares). This is an approximation (verify).</p>
+</section>
+<section id="sensitivity-analysis-ill-defined-causes" class="level2">
+<h2 class="anchored" data-anchor-id="sensitivity-analysis-ill-defined-causes">Sensitivity analysis: ill-defined causes</h2>
+<p>Deaths with an ill-defined cause were reassigned in two ways, and the Horiuchi decomposition was rerun each time:</p>
+<ul>
+<li><strong>A. Proportional.</strong> Within each year, sex, and age group, ill-defined deaths were shared among the other 13 groups in proportion to their deaths.</li>
+<li><strong>B. Injury-targeted.</strong> At ages 15 to 64, ill-defined deaths were shared only among accidental poisoning, other unintentional injuries, and suicide, the causes most often awaiting a coroner’s finding. Other ages used method A. Infants were not targeted because ill-defined infant deaths include sudden infant death syndrome (R95).</li>
+</ul>
+<p>Results are reported as robust when the main analysis and both scenarios agree in direction. For 2019 to 2024, gains from cancers, heart diseases, and stroke, and losses from COVID-19 and accidental poisoning, were robust. Suicide and other unintentional injuries were not.</p>
+</section>
+<section id="other-measures" class="level2">
+<h2 class="anchored" data-anchor-id="other-measures">Other measures</h2>
+<p><strong>Age-standardized mortality rates.</strong> Direct standardization to the 2011 Canadian population (both sexes), with 95% confidence intervals from the gamma method (Fay and Feuer 1997). The 2011 standard population was derived from table 13-10-0392-01 itself (deaths divided by rates), so it may differ slightly from Statistics Canada’s published standard (verify). Rate ratios compare 2021 and 2024 with 2019, with 95% confidence intervals from the log-normal approximation.</p>
+<p><strong>Years of life lost.</strong> Deaths in each age group multiplied by remaining life expectancy at the midpoint of that age group, from the 2019 Canadian life table for the same sex. Rates are per 100,000 population.</p>
+<p><strong>Cause-deleted life tables and the What if? calculator.</strong> Life expectancy with death rates from one or more causes changed by a chosen percentage at every age, from the abridged life table. This assumes the causes act independently (independent competing risks), so people saved from one cause face the same risks from every other cause as everyone else. The calculator shows the change from the abridged 2024 life table added to the published 2024 life expectancy. Ill-defined and all other causes stay at 2024 levels.</p>
+<p><strong>Lifespan variation.</strong> Life disparity, e† (Vaupel and Canudas-Romo 2003), the average years of life lost at death, and Keyfitz’s entropy (e† divided by life expectancy at birth), from the single-year life tables.</p>
+<p><strong>Your numbers.</strong> Remaining life expectancy (ex) is read directly from the single-year life tables. The chance of reaching a later age is the ratio of survivors at that age to survivors at your age (lx), and the median age at death interpolates linearly where that ratio reaches one half. Chances are shown as icon arrays, which tend to be read more accurately than percentages (Galesic, Garcia-Retamero, and Gigerenzer 2009).</p>
+</section>
+<section id="checks" class="level2">
+<h2 class="anchored" data-anchor-id="checks">Checks</h2>
+<ul>
+<li>Age contributions from Arriaga’s method sum to the published change in life expectancy within 0.01 years for every comparison, nationally and by province.</li>
+<li>Horiuchi contributions add up to the change in abridged life expectancy within 0.004 years.</li>
+<li>The 14 cause groups add up to all deaths in every year, sex, and age group, with no negative counts.</li>
+<li>The totals of the three sensitivity scenarios are identical, as they should be, because reassigning deaths does not change all-cause death rates.</li>
+<li>The What if? calculator in the browser reproduces the R results: for example, cancer death rates 50% lower in 2024 gives +1.52 years in both.</li>
+</ul>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<ul>
+<li><strong>2024 data are preliminary.</strong> Statistics Canada may revise them, especially the cause of death for deaths still under investigation.</li>
+<li><strong>Coding changes, not just mortality.</strong> The rise in ill-defined causes means injury causes, especially accidental poisoning and suicide, are probably undercounted in 2024 compared with 2019. The sensitivity analysis gives a range, not a correction.</li>
+<li><strong>Abridged life tables.</strong> Cause contributions come from 20 age groups rather than single years, which shifts totals by about 0.03 years compared with the published change.</li>
+<li><strong>Underlying cause only.</strong> Each death is counted under one underlying cause. Deaths with several contributing conditions, such as COVID-19 with dementia, are not split.</li>
+<li><strong>Independent competing risks.</strong> The What if? calculator and cause-deleted life tables assume causes are independent, which is unlikely to be exactly true.</li>
+<li><strong>Provinces.</strong> Cause-of-death data by age are not published by province, so provincial results cover age only. Prince Edward Island and the territories are not included. Smaller provinces have more year-to-year random variation.</li>
+<li><strong>Period measures.</strong> Life expectancy describes a hypothetical group living through one year’s death rates, not what any generation will actually experience.</li>
+<li><strong>No causal claims.</strong> Decomposition describes where differences in death rates occurred. It does not explain why they occurred.</li>
+</ul>
+</section>
+<section id="reproducing-the-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="reproducing-the-analysis">Reproducing the analysis</h2>
+<p>All code is on <a href="https://github.com/emmabranch/canada-life-expectancy">GitHub</a>. From the project folder, in Terminal:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/01_download.R                <span class="co"># download StatCan tables</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/02_describe_tables.R         <span class="co"># table dimensions</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/03_cause_groups.R            <span class="co"># 14 cause groups</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/04_check_other_causes.R      <span class="co"># contents of "All other"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/05_arriaga.R                 <span class="co"># Arriaga by age</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/06_horiuchi.R                <span class="co"># Horiuchi by age and cause</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/07_illdefined_sensitivity.R  <span class="co"># sensitivity analysis</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/08_confidence_intervals.R    <span class="co"># Monte Carlo CIs (slow)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/09_provinces.R               <span class="co"># provinces by age</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/10_epi_measures.R            <span class="co"># ASMRs, YLL, e-dagger</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/11_export_rates.R            <span class="co"># What if? rates</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/12_site_tables.R             <span class="co"># site tables</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/13_export_life_tables.R      <span class="co"># Your numbers tables</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The analysis uses R with cansim, dplyr, tidyr, DemoDecomp, and parallel. The site uses Quarto with Observable JS and Observable Plot.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Andreev EM, Shkolnikov VM. Spreadsheet for calculation of confidence limits for any life table or healthy-life table quantity. MPIDR Technical Report 2010-005. Rostock: Max Planck Institute for Demographic Research; 2010.</p>
+<p>Arriaga EE. Measuring and explaining the change in life expectancies. <em>Demography</em>. 1984;21(1):83–96.</p>
+<p>Fay MP, Feuer EJ. Confidence intervals for directly standardized rates: a method based on the gamma distribution. <em>Statistics in Medicine</em>. 1997;16(7):791–801.</p>
+<p>Galesic M, Garcia-Retamero R, Gigerenzer G. Using icon arrays to communicate medical risks: overcoming low numeracy. <em>Health Psychology</em>. 2009;28(2):210–216.</p>
+<p>Horiuchi S, Wilmoth JR, Pletcher SD. A decomposition method based on a model of continuous change. <em>Demography</em>. 2008;45(4):785–801.</p>
+<p>Preston SH, Heuveline P, Guillot M. <em>Demography: Measuring and Modeling Population Processes</em>. Oxford: Blackwell; 2001.</p>
+<p>Riffe T. DemoDecomp: decompose demographic functions. R package. CRAN.</p>
+<p>Vaupel JW, Canudas-Romo V. Decomposing change in life expectancy: a bouquet of formulas in honor of Nathan Keyfitz’s 90th birthday. <em>Demography</em>. 2003;40(2):201–216.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Shared portfolio footer. Master copy: /Users/ecox/projects/_brand-kit/footer.html -->
+<footer class="eb-footer" role="contentinfo">
+  <div class="eb-footer-inner">
+    <div class="eb-footer-name">Emma Branch</div>
+    <div class="eb-footer-tag">Epidemiologist and data analyst, British Columbia</div>
+    <div class="eb-footer-heading">Portfolio projects</div>
+    <nav class="eb-footer-projects" aria-label="Portfolio projects">
+      <a href="https://emmabranch.github.io/redcap-starter-kit/">REDCap starter kit</a>
+      <a href="https://emmabranch.github.io/bc-housing-indicators/">BC municipal housing indicators</a>
+      <a href="https://emmabranch.github.io/bc-fish-stock-status/">BC fish stock status</a>
+      <a href="https://emmabranch.github.io/bc-lightstation-qc/">BC lightstation sea temperatures</a>
+      <a href="https://emmabranch.github.io/bc-wildfire-bigquery/">BC wildfire history</a>
+      <a href="https://emmabranch.github.io/vch-climate-equity-profile/">VCH climate equity profile</a>
+      <a href="https://emmabranch.shinyapps.io/bc-salmon-explorer">BC Salmon Explorer</a>
+      <a href="https://emmabranch.github.io/ontario-claims-caribou/">Ontario mining claims and caribou</a>
+      <a href="https://emmabranch.github.io/salish-sea-whales/">Whales of the Salish Sea</a>
+      <a href="https://emmabranch.github.io/bike-recall-surveillance/">Bike recall surveillance</a>
+      <a href="https://emmabranch.github.io/gravel-geometry/">Gravel geometry explorer</a>
+      <a href="https://emmabranch.github.io/scotland-seas-indicators/">State of Scotland's Seas</a>
+      <a href="https://emmabranch.github.io/chronic-disease-sex-gaps/">Tipping the Scales</a>
+      <a href="https://emmabranch.github.io/bc-sasquatch/">Where would Sasquatch live?</a>
+      <a href="https://emmabranch.github.io/bc-bear-conflict/">Bears, berries, and bins</a>
+      <a href="https://emmabranch.github.io/bc-cascadia-scenario/">The Big One, Block by Block</a>
+      <a href="https://emmabranch.github.io/bc-white-christmas/">Will it be a white Christmas?</a>
+    </nav>
+    <div class="eb-footer-contact">
+      <a href="https://github.com/emmabranch">GitHub</a>
+      <a href="https://www.linkedin.com/in/embranch/">LinkedIn</a>
+      <a href="mailto:emma.branch@gmail.com">emma.branch@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<script>
+  /* Quarto places included HTML inside the page layout. Move the top bar
+     and footer to the edges of the page so they span the full width. */
+  document.addEventListener("DOMContentLoaded", function () {
+    var bar = document.querySelector(".eb-topbar");
+    if (bar) document.body.insertBefore(bar, document.body.firstChild);
+    /* Optional hero for single-page reports (report-hero.html): put it
+       straight after the top bar, above the report itself. */
+    var rhero = document.querySelector(".eb-report-hero");
+    if (rhero) {
+      if (bar) bar.parentNode.insertBefore(rhero, bar.nextSibling);
+      else document.body.insertBefore(rhero, document.body.firstChild);
+      document.body.classList.add("has-report-hero");
+      /* The report card is lifted over the hero, which makes each section's
+         offsetTop relative to the card instead of the page. Quarto's table of
+         contents reads offsetTop, so give each section its true page position. */
+      document.querySelectorAll("main.content section[id]").forEach(function (sec) {
+        Object.defineProperty(sec, "offsetTop", {
+          configurable: true,
+          get: function () { return this.getBoundingClientRect().top + window.scrollY; }
+        });
+      });
+      /* Optional background stripes drawn by R inside the report
+         (a div with class "eb-hero-stripes"): move them into the hero. */
+      var stripes = document.querySelector(".eb-hero-stripes");
+      if (stripes) { stripes.classList.add("hero-bg"); rhero.insertBefore(stripes, rhero.firstChild); }
+    }
+    var foot = document.querySelector(".eb-footer");
+    if (foot) {
+      /* On websites, put it just above Quarto's own footer (which holds the
+         project disclaimer); otherwise at the very end of the page. */
+      var qfoot = document.querySelector("footer.footer");
+      if (qfoot) qfoot.parentNode.insertBefore(foot, qfoot);
+      else document.body.appendChild(foot);
+    }
+    /* On phones, close the navbar menu after a link is tapped. Links to a
+       section of the same page don't reload it, so the menu would stay open. */
+    document.querySelectorAll(".navbar-collapse .nav-link:not(.dropdown-toggle)").forEach(function (link) {
+      link.addEventListener("click", function () {
+        var menu = document.querySelector(".navbar-collapse.show");
+        if (menu && window.bootstrap) window.bootstrap.Collapse.getOrCreateInstance(menu).hide();
+      });
+    });
+    /* Hide Quarto's empty footer columns so they don't add space on phones */
+    document.querySelectorAll(".nav-footer-left, .nav-footer-right").forEach(function (el) {
+      if (!el.children.length && !el.textContent.replace(/[\s\u00a0]/g, "")) el.style.display = "none";
+    });
+  });
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/emmabranch\.github\.io\/canada-life-expectancy\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Personal project by Emma Branch. Adapted from Statistics Canada data under the Statistics Canada Open Licence. This does not constitute an endorsement by Statistics Canada of this product.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

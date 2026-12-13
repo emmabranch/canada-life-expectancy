@@ -1,0 +1,81 @@
+---
+title: "Resources"
+subtitle: "Key numbers, plain-language terms, and how to credit"
+---
+
+Every figure here comes from the analysis on this site, based on Statistics Canada life tables and deaths by cause for 2019 to 2024. 2024 data are preliminary. Please name the source and the years with any figure, and link to the page it comes from.
+
+## Key numbers
+
+- **Life expectancy at birth in Canada was 82.16 years in 2024,** close to 82.22 in 2019. It fell to 81.50 in 2021 and was lowest in 2022 (81.13). See the [Overview](index.qmd).
+- **Lower death rates from cancers added about 0.26 years** to life expectancy between 2019 and 2024 (0.16 to 0.26 across the sensitivity analysis). Heart diseases added about 0.11 years and stroke about 0.06. See [Causes](causes.qmd).
+- **COVID-19 took away about 0.14 years** and **accidental poisonings (mostly drug toxicity) about 0.12 years** (0.12 to 0.29 across the sensitivity analysis) between 2019 and 2024.
+- **Deaths with an ill-defined cause tripled,** from 4,241 in 2019 to 12,683 in 2024. Some of these are probably still under investigation, so injury causes are likely undercounted in the 2024 data. See the callout on [Causes](causes.qmd).
+- **Ages 30 to 49 took away about 0.16 years** between 2019 and 2024, while ages 80 and over added about 0.09 years. See [Ages](ages.qmd).
+- **Females lived 4.26 years longer than males in 2024** (84.29 compared with 80.03), about the same gap as in 2019 (4.22). Heart diseases contributed 1.05 years of the gap and injuries together 0.91 years. See [Sex gap](sex-gap.qmd).
+- **From 2019 to 2021, life expectancy fell most in Saskatchewan (−1.97 years), Alberta (−1.72), and British Columbia (−1.40).** By 2024, it was above its 2019 level only in Ontario and Nova Scotia. See [Provinces](provinces.qmd).
+
+## Terms in plain words
+
+Life expectancy at birth
+: The average number of years a newborn would live if the death rates of one year stayed the same for their whole life. It summarizes death rates at all ages in one number; it is not a forecast.
+
+Period life table
+: A table of death rates and survival for one calendar year, used to calculate life expectancy.
+
+Decomposition
+: A way to split a change in life expectancy into the parts that came from each age group and each cause of death. The parts add up to the total change.
+
+Contribution (in years)
+: How much of the change in life expectancy came from one cause or age group. Positive means death rates fell and added years; negative means they rose and took years away.
+
+Ill-defined causes
+: Deaths coded to symptoms or an unknown cause, including some deaths still under investigation by a coroner or medical examiner.
+
+Age-standardized death rate
+: A death rate adjusted to a fixed age structure, so years with older or younger populations can be compared fairly.
+
+Rate ratio
+: How many times higher one rate is than another. A rate ratio of 1.39 means a rate 39% higher; 0.92 means 8% lower.
+
+Confidence interval
+: The range of values consistent with the data, given random variation in the number of deaths.
+
+Sensitivity analysis
+: Repeating an analysis with different reasonable assumptions to see whether the results change. Here, deaths with ill-defined causes were reassigned in two ways.
+
+Years of life lost
+: The total remaining life expectancy of the people who died from a cause. Deaths at younger ages count for more.
+
+Lifespan variation (e†)
+: The average number of years of life lost at the time of death. It rises when more people die young.
+
+## Things to keep in mind
+
+- **2024 data are preliminary** and may be revised, especially causes of death still under investigation.
+- **Life expectancy is not a forecast** for any person or generation. It summarizes the death rates of one year.
+- **Contributions are not causes in the everyday sense.** A decomposition shows where death rates changed, not why.
+- **Results for suicide and other unintentional injuries depend on how ill-defined deaths are treated.** Please give the range rather than the single estimate if you report them.
+- **Cause contributions come from an abridged life table,** so their total (−0.09 years for 2019 to 2024) differs slightly from the published change (−0.06).
+- See the [Methods](methods.qmd) page, including its limitations, for more.
+
+## Download the numbers
+
+- [Contributions by cause, with 95% confidence intervals](data/processed/horiuchi_ci_by_cause.csv) (CSV): comparison, sex, cause group, estimate, lower and upper limits, in years.
+- [Contributions by age and cause](data/processed/horiuchi_age_cause.csv) (CSV): comparison, sex, age group, cause group, contribution in years.
+- [Sensitivity analysis by cause](data/processed/sensitivity_by_cause.csv) (CSV): main analysis and both reassignment scenarios, with the range.
+- [Provincial contributions by age band](data/processed/arriaga_provinces.csv) (CSV): province, sex, comparison, age band, contribution, and published life expectancy with margins of error.
+- [Age-standardized death rates by cause, 2000 to 2024](data/processed/asmr_by_cause.csv) (CSV), and [rate ratios compared with 2019](data/processed/asmr_rate_ratios.csv) (CSV).
+- [Years of life lost by cause](data/processed/yll_by_cause.csv) (CSV).
+
+## Reusing this material
+
+- **Charts, text, and the derived tables above:** free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit "Emma Branch, [Source to Sea Data](https://sourcetoseadata.ca)" and link to the page.
+- **Underlying data:** adapted from Statistics Canada, tables 13-10-0837-01 and 13-10-0392-01 (accessed December 2026), under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence). This does not constitute an endorsement by Statistics Canada of this product.
+- **Code:** MIT licence, on [GitHub](https://github.com/emmabranch/canada-life-expectancy).
+
+**Suggested citation:** Branch, E. (2026). *Where the years went: What moved life expectancy in Canada, 2019 to 2024.* [Source to Sea Data](https://sourcetoseadata.ca). https://emmabranch.github.io/canada-life-expectancy/
+
+## Questions or specific numbers
+
+If you need a figure for a particular cause, age group, province, or period, or want to check how something was calculated, email [hello@sourcetoseadata.ca](mailto:hello@sourcetoseadata.ca).

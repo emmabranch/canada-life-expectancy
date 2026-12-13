@@ -1,0 +1,261 @@
+Check 1: decomposition total vs abridged change in e0, and vs StatCan's
+ published complete life table change (from the Arriaga output).
+
+     comparison               sex abridged_change decomposed published_change
+1  2019 to 2021        Both sexes          -0.743     -0.743            -0.72
+2  2019 to 2021           Females          -0.405     -0.405            -0.41
+3  2019 to 2021             Males          -1.019     -1.019            -0.99
+4  2019 to 2024        Both sexes          -0.087     -0.087            -0.06
+5  2019 to 2024           Females          -0.064     -0.064            -0.03
+6  2019 to 2024             Males          -0.077     -0.077            -0.07
+7  2021 to 2024        Both sexes           0.656      0.656             0.66
+8  2021 to 2024           Females           0.341      0.341             0.38
+9  2021 to 2024             Males           0.941      0.941             0.92
+10 Sex gap 2019 Female minus male           4.245      4.245             4.22
+11 Sex gap 2024 Female minus male           4.258      4.258             4.26
+
+Contribution by cause group (years of e0): Both sexes and sex gap
+
+   cause_group                                                       
+1  Accidental poisoning                                              
+2  All other causes                                                  
+3  COVID-19                                                          
+4  Cancers                                                           
+5  Cerebrovascular diseases                                          
+6  Chronic lower respiratory diseases                                
+7  Dementia and Alzheimer's disease                                  
+8  Diabetes                                                          
+9  Heart diseases                                                    
+10 Ill-defined causes                                                
+11 Influenza, pneumonia, and other acute lower respiratory infections
+12 Other circulatory diseases                                        
+13 Other unintentional injuries                                      
+14 Suicide                                                           
+   2019 to 2021 2019 to 2024 2021 to 2024 Sex gap 2019 Sex gap 2024
+1  -0.244       -0.118        0.127        0.300        0.395      
+2  -0.079       -0.077        0.004        0.808        0.771      
+3  -0.509       -0.143        0.370        0.000        0.076      
+4   0.078        0.256        0.175        0.917        0.729      
+5   0.028        0.059        0.031        0.069        0.078      
+6   0.082        0.052       -0.032        0.116        0.071      
+7   0.074        0.045       -0.031       -0.049       -0.083      
+8  -0.004        0.037        0.041        0.140        0.127      
+9   0.012        0.111        0.098        1.072        1.047      
+10 -0.314       -0.449       -0.131        0.081        0.404      
+11  0.107        0.009       -0.100        0.074        0.072      
+12 -0.001        0.020        0.020        0.071        0.053      
+13 -0.023        0.018        0.042        0.309        0.291      
+14  0.050        0.093        0.042        0.339        0.227      
+
+Check 2: additivity. (2019 to 2021) + (2021 to 2024) vs (2019 to 2024), Both sexes
+
+   cause_group                                                       
+1  Accidental poisoning                                              
+2  All other causes                                                  
+3  COVID-19                                                          
+4  Cancers                                                           
+5  Cerebrovascular diseases                                          
+6  Chronic lower respiratory diseases                                
+7  Dementia and Alzheimer's disease                                  
+8  Diabetes                                                          
+9  Heart diseases                                                    
+10 Ill-defined causes                                                
+11 Influenza, pneumonia, and other acute lower respiratory infections
+12 Other circulatory diseases                                        
+13 Other unintentional injuries                                      
+14 Suicide                                                           
+   sum_of_parts direct difference
+1  -0.117       -0.118  0.001    
+2  -0.075       -0.077  0.002    
+3  -0.139       -0.143  0.004    
+4   0.253        0.256 -0.003    
+5   0.059        0.059  0.000    
+6   0.050        0.052 -0.002    
+7   0.043        0.045 -0.002    
+8   0.037        0.037  0.000    
+9   0.110        0.111 -0.001    
+10 -0.445       -0.449  0.004    
+11  0.007        0.009 -0.002    
+12  0.019        0.020 -0.001    
+13  0.019        0.018  0.001    
+14  0.092        0.093 -0.001    
+
+Sensitivity: Horiuchi vs Arriaga by cause group, Both sexes
+
+   comparison  
+1  2019 to 2021
+2  2019 to 2021
+3  2019 to 2021
+4  2019 to 2021
+5  2019 to 2021
+6  2019 to 2021
+7  2019 to 2021
+8  2019 to 2021
+9  2019 to 2021
+10 2019 to 2021
+11 2019 to 2021
+12 2019 to 2021
+13 2019 to 2021
+14 2019 to 2021
+15 2019 to 2024
+16 2019 to 2024
+17 2019 to 2024
+18 2019 to 2024
+19 2019 to 2024
+20 2019 to 2024
+21 2019 to 2024
+22 2019 to 2024
+23 2019 to 2024
+24 2019 to 2024
+25 2019 to 2024
+26 2019 to 2024
+27 2019 to 2024
+28 2019 to 2024
+29 2021 to 2024
+30 2021 to 2024
+31 2021 to 2024
+32 2021 to 2024
+33 2021 to 2024
+34 2021 to 2024
+35 2021 to 2024
+36 2021 to 2024
+37 2021 to 2024
+38 2021 to 2024
+39 2021 to 2024
+40 2021 to 2024
+41 2021 to 2024
+42 2021 to 2024
+   cause_group                                                        horiuchi
+1  Accidental poisoning                                               -0.244  
+2  All other causes                                                   -0.079  
+3  COVID-19                                                           -0.509  
+4  Cancers                                                             0.078  
+5  Cerebrovascular diseases                                            0.028  
+6  Chronic lower respiratory diseases                                  0.082  
+7  Dementia and Alzheimer's disease                                    0.074  
+8  Diabetes                                                           -0.004  
+9  Heart diseases                                                      0.012  
+10 Ill-defined causes                                                 -0.314  
+11 Influenza, pneumonia, and other acute lower respiratory infections  0.107  
+12 Other circulatory diseases                                         -0.001  
+13 Other unintentional injuries                                       -0.023  
+14 Suicide                                                             0.050  
+15 Accidental poisoning                                               -0.118  
+16 All other causes                                                   -0.077  
+17 COVID-19                                                           -0.143  
+18 Cancers                                                             0.256  
+19 Cerebrovascular diseases                                            0.059  
+20 Chronic lower respiratory diseases                                  0.052  
+21 Dementia and Alzheimer's disease                                    0.045  
+22 Diabetes                                                            0.037  
+23 Heart diseases                                                      0.111  
+24 Ill-defined causes                                                 -0.449  
+25 Influenza, pneumonia, and other acute lower respiratory infections  0.009  
+26 Other circulatory diseases                                          0.020  
+27 Other unintentional injuries                                        0.018  
+28 Suicide                                                             0.093  
+29 Accidental poisoning                                                0.127  
+30 All other causes                                                    0.004  
+31 COVID-19                                                            0.370  
+32 Cancers                                                             0.175  
+33 Cerebrovascular diseases                                            0.031  
+34 Chronic lower respiratory diseases                                 -0.032  
+35 Dementia and Alzheimer's disease                                   -0.031  
+36 Diabetes                                                            0.041  
+37 Heart diseases                                                      0.098  
+38 Ill-defined causes                                                 -0.131  
+39 Influenza, pneumonia, and other acute lower respiratory infections -0.100  
+40 Other circulatory diseases                                          0.020  
+41 Other unintentional injuries                                        0.042  
+42 Suicide                                                             0.042  
+   arriaga
+1  -0.244 
+2  -0.093 
+3  -0.513 
+4   0.088 
+5   0.015 
+6   0.088 
+7   0.066 
+8  -0.007 
+9   0.033 
+10 -0.292 
+11  0.099 
+12  0.004 
+13 -0.024 
+14  0.052 
+15 -0.010 
+16 -0.045 
+17 -0.121 
+18 -0.220 
+19  0.087 
+20  0.046 
+21  0.056 
+22  0.011 
+23  0.157 
+24 -0.085 
+25  0.010 
+26  0.031 
+27 -0.015 
+28  0.032 
+29  0.128 
+30  0.076 
+31  0.251 
+32  0.162 
+33 -0.003 
+34 -0.024 
+35  0.019 
+36  0.024 
+37  0.048 
+38 -0.115 
+39 -0.013 
+40 -0.003 
+41  0.065 
+42  0.044 
+
+Contribution by cause group (years of e0), Males and Females
+
+   cause_group                                                       
+1  Accidental poisoning                                              
+2  All other causes                                                  
+3  COVID-19                                                          
+4  Cancers                                                           
+5  Cerebrovascular diseases                                          
+6  Chronic lower respiratory diseases                                
+7  Dementia and Alzheimer's disease                                  
+8  Diabetes                                                          
+9  Heart diseases                                                    
+10 Ill-defined causes                                                
+11 Influenza, pneumonia, and other acute lower respiratory infections
+12 Other circulatory diseases                                        
+13 Other unintentional injuries                                      
+14 Suicide                                                           
+   Females_2019 to 2021 Females_2019 to 2024 Females_2021 to 2024
+1  -0.130               -0.073                0.057              
+2  -0.031               -0.112               -0.081              
+3  -0.453               -0.135                0.320              
+4   0.027                0.187                0.159              
+5   0.036                0.078                0.042              
+6   0.100                0.041               -0.060              
+7   0.096                0.040               -0.057              
+8  -0.013                0.036                0.049              
+9   0.038                0.118                0.080              
+10 -0.201               -0.311               -0.108              
+11  0.128                0.011               -0.118              
+12  0.000                0.014                0.015              
+13 -0.021                0.004                0.025              
+14  0.020                0.039                0.019              
+   Males_2019 to 2021 Males_2019 to 2024 Males_2021 to 2024
+1  -0.342             -0.156              0.189            
+2  -0.117             -0.035              0.084            
+3  -0.543             -0.145              0.405            
+4   0.126              0.324              0.191            
+5   0.019              0.040              0.020            
+6   0.065              0.062             -0.006            
+7   0.050              0.045             -0.007            
+8   0.004              0.038              0.034            
+9  -0.008              0.109              0.115            
+10 -0.410             -0.566             -0.148            
+11  0.086              0.007             -0.080            
+12 -0.001              0.024              0.025            
+13 -0.023              0.034              0.057            
+14  0.076              0.142              0.064            

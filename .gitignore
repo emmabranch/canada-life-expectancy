@@ -1,0 +1,21 @@
+# RStudio
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Raw downloads stay local (large, and easy to re-download with R/01_download.R).
+# Statistics Canada data may be redistributed under the Statistics Canada Open
+# Licence, so small result tables in data/processed/ are kept in git for
+# reproducibility and downloads.
+data/raw/
+*.rds
+
+# Quarto build files
+/.quarto/
+*_files/
+**/*.quarto_ipynb
+
+# System
+.DS_Store
+~$*

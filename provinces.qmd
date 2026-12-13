@@ -1,0 +1,152 @@
+---
+title: "Provinces"
+subtitle: "How life expectancy changed in each province, and at which ages"
+---
+
+```{ojs}
+//| echo: false
+import {eb, ebPlot} from "./js/eb_charts.js"
+import {colours, signed} from "./js/site.js"
+prov = FileAttachment("data/processed/arriaga_provinces.csv").csv({typed: true})
+lv   = FileAttachment("data/processed/lifespan_variation.csv").csv({typed: true})
+periods = ["2019 to 2021", "2021 to 2024", "2019 to 2024"]
+bands = ["0 to 14", "15 to 44", "45 to 64", "65 to 84", "85 and over"]
+bandFill = ["#FFD6E8", "#FFB8DA", "#E0002B", "#8C001B", "#111111"]
+```
+
+Life expectancy changed differently across the country. This page shows each province's own change and the age bands it came from. Prince Edward Island and the territories are not included because Statistics Canada does not publish single-year life tables for them in the same table. Cause-of-death data by age are not published by province, so provincial changes are split by age only.
+
+Between 2019 and 2021, life expectancy fell by more than one year in Saskatchewan (−1.97 years), Alberta (−1.72), and British Columbia (−1.40). It was unchanged in Quebec and Nova Scotia, and rose slightly in New Brunswick. By 2024, life expectancy was above its 2019 level in Ontario (+0.30) and Nova Scotia (+0.27), and below it in the other seven provinces. In every province, ages 15 to 44 took years away between 2019 and 2024.
+
+## Life expectancy since 2010
+
+```{ojs}
+//| echo: false
+viewof sexP = Inputs.radio(["Both sexes", "Females", "Males"], {value: "Both sexes", label: "Sex"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const rows = lv.filter(d => d.sex === sexP && d.year >= 2010)
+  const can = rows.filter(d => d.geo === "Canada")
+  const geos = ["British Columbia", "Alberta", "Saskatchewan", "Manitoba", "Ontario", "Quebec", "New Brunswick", "Nova Scotia", "Newfoundland and Labrador"]
+  const cols = width < 640 ? 2 : 3
+  const pos = new Map(geos.map((g, i) => [g, {fx: i % cols, fy: Math.floor(i / cols)}]))
+  const pr = rows.filter(d => pos.has(d.geo)).map(d => ({...d, ...pos.get(d.geo)}))
+  const canRep = geos.flatMap(g => can.map(d => ({...d, ...pos.get(g)})))
+  const lab = geos.map(g => ({geo: g, ...pos.get(g)}))
+  const end = pr.filter(d => d.year === 2024)
+  return ebPlot(Plot, {
+    width: Math.min(width, 860), height: (width < 640 ? 5 : 3) * 190, marginLeft: 40, marginTop: 30, marginRight: 34,
+    fx: {axis: null, padding: 0.12}, fy: {axis: null, padding: 0.22},
+    x: {label: null, domain: [2010, 2024], ticks: [2010, 2019, 2024], tickFormat: d => String(d)},
+    y: {label: null, grid: true, nice: true},
+    marks: [
+      Plot.ruleX([2019.5], {stroke: eb.grid, strokeDasharray: "3,3"}),
+      Plot.lineY(canRep, {x: "year", y: "e0", fx: "fx", fy: "fy", stroke: eb.context, strokeWidth: 2}),
+      Plot.lineY(pr, {x: "year", y: "e0", fx: "fx", fy: "fy", stroke: colours.red, strokeWidth: 2.5}),
+      Plot.dot(end, {x: "year", y: "e0", fx: "fx", fy: "fy", r: 3.5, fill: colours.red}),
+      Plot.text(end, {x: "year", y: "e0", fx: "fx", fy: "fy", text: d => d.e0.toFixed(1), dx: 5, textAnchor: "start", fontSize: 10, fontWeight: 700, fill: eb.ink}),
+      Plot.text(lab, {fx: "fx", fy: "fy", frameAnchor: "top-left", text: "geo", dy: -18, fontWeight: 700, fontSize: 12, fill: eb.ink}),
+      Plot.tip(pr, Plot.pointerX({x: "year", y: "e0", fx: "fx", fy: "fy", title: d => `${d.geo}, ${d.year}: ${d.e0.toFixed(2)} years`}))
+    ]
+  })
+}
+```
+
+```{=html}
+<div class="legend-row">
+  <span><i style="background:#E0002B;height:6px;width:22px"></i>Province</span>
+  <span><i style="background:#C9C1B3;height:6px;width:22px"></i>Canada</span>
+</div>
+```
+
+[Life expectancy at birth, in years. Statistics Canada table 13-10-0837-01, single-year complete life tables. The dotted line marks the start of the pandemic years. 2024 data are preliminary. Provinces are arranged roughly west to east.]{.small .text-muted}
+
+## Change in life expectancy by province
+
+Each arrow runs from the first year to the second. The thin line around each arrowhead is an approximate 95% confidence interval for the change, from Statistics Canada's margins of error.
+
+```{ojs}
+//| echo: false
+viewof periodP = Inputs.radio(periods, {value: "2019 to 2024", label: "Period"})
+viewof sexC = Inputs.radio(["Both sexes", "Females", "Males"], {value: "Both sexes", label: "Sex"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const one = d3.rollups(prov.filter(d => d.comparison === periodP && d.sex === sexC), v => v[0], d => d.geo).map(([geo, d]) => {
+    const change = d.e0_2 - d.e0_1, me = Math.sqrt(d.me_e0_1 ** 2 + d.me_e0_2 ** 2)
+    return {geo, e1: d.e0_1, e2: d.e0_2, change, lo: d.e0_2 - me, hi: d.e0_2 + me, me}
+  }).sort((a, b) => a.change - b.change)
+  const [y1, y2] = periodP.split(" to ")
+  return ebPlot(Plot, {
+    width: Math.min(width, 800), height: 60 + 34 * one.length, marginLeft: width < 640 ? 150 : 190, marginRight: 64,
+    x: {label: "Life expectancy at birth (years)", grid: true, nice: true},
+    y: {domain: one.map(d => d.geo), label: null, grid: false},
+    marks: [
+      Plot.ruleY(one, {y: "geo", x1: "lo", x2: "hi", stroke: eb.ink, strokeWidth: 1}),
+      Plot.arrow(one, {y: "geo", x1: "e1", x2: "e2", stroke: d => d.change >= 0 ? eb.ink : colours.red, strokeWidth: d => d.geo === "Canada" ? 3.5 : 2.5, headLength: 9}),
+      Plot.dot(one, {y: "geo", x: "e1", r: 3.5, fill: eb.white, stroke: eb.ink}),
+      Plot.text(one, {y: "geo", frameAnchor: "right", text: d => signed(d.change, 2), dx: 56, textAnchor: "end", fontWeight: 700,
+        fill: eb.ink}),
+      Plot.tip(one, Plot.pointerY({y: "geo", x: "e2",
+        title: d => `${d.geo}\n${y1}: ${d.e1.toFixed(2)}\n${y2}: ${d.e2.toFixed(2)}\nChange ${signed(d.change)} (approx. 95% CI ${signed(d.change - d.me)} to ${signed(d.change + d.me)})`}))
+    ]
+  })
+}
+```
+
+```{=html}
+<div class="legend-row">
+  <span><i style="background:#FFFFFF;border:1px solid #111;border-radius:50%"></i>First year</span>
+  <span><i style="background:#111111;height:6px;width:22px"></i>Rose</span>
+  <span><i style="background:#E0002B;height:6px;width:22px"></i>Fell</span>
+</div>
+```
+
+[Published life expectancy from table 13-10-0837-01. The interval combines the two years' margins of error as if they were independent, which is an approximation (verify).]{.small .text-muted}
+
+## Which ages drove each province's change
+
+Arriaga decomposition of each province's change into five age bands. Bars to the right added years; bars to the left took them away. The black tick is the net change.
+
+```{ojs}
+//| echo: false
+viewof periodB = Inputs.radio(periods, {value: "2019 to 2021", label: "Period"})
+viewof sexB = Inputs.radio(["Both sexes", "Females", "Males"], {value: "Both sexes", label: "Sex"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const rows = prov.filter(d => d.comparison === periodB && d.sex === sexB)
+  const net = d3.rollups(rows, v => d3.sum(v, d => d.contribution), d => d.geo).map(([geo, net]) => ({geo, net})).sort((a, b) => a.net - b.net)
+  return ebPlot(Plot, {
+    width: Math.min(width, 800), height: 60 + 36 * net.length, marginLeft: width < 640 ? 150 : 190, marginRight: 20,
+    x: {label: "Years of life expectancy", grid: true, tickFormat: v => signed(v, 1)},
+    y: {domain: net.map(d => d.geo), label: null, grid: false},
+    color: {domain: bands, range: bandFill, legend: true, label: "Age band"},
+    marks: [
+      Plot.barX(rows, {y: "geo", x: "contribution", fill: "age_band", stroke: eb.ink, strokeWidth: 0.8, order: bands, insetTop: 4, insetBottom: 4,
+        title: d => `${d.geo}, ages ${d.age_band}: ${signed(d.contribution, 3)} years`}),
+      Plot.ruleX([0], {stroke: eb.ink}),
+      Plot.tickX(net, {y: "geo", x: "net", stroke: eb.ink, strokeWidth: 3})
+    ]
+  })
+}
+```
+
+[Arriaga decomposition of Statistics Canada's single-year life tables, grouped into five age bands. Contributions sum to the published change within 0.01 years. Hover over a segment for exact values.]{.small .text-muted}
+
+- **2019 to 2021:** in the four western provinces, most of the fall came from ages 15 to 64. In Saskatchewan, for example, ages 15 to 44 took away 0.78 years and ages 45 to 64 took away 0.86 years.
+- **2021 to 2024:** life expectancy recovered most in Alberta (+1.29 years), British Columbia (+1.24), and Saskatchewan (+1.13), with gains across adult ages.
+- **2019 to 2024:** ages 15 to 44 took years away in every province, from −0.01 years in Ontario to −0.50 in Newfoundland and Labrador.
+
+::: {.callout-note appearance="simple"}
+## Reading provincial numbers
+
+Smaller provinces have fewer deaths each year, so their life expectancy moves around more from year to year by chance. The confidence intervals above are wider for them for this reason. Differences between provinces also reflect differences in population health and in how deaths are certified and coded, so this page describes changes rather than ranking provinces.
+:::

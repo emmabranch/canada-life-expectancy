@@ -1,0 +1,261 @@
+---
+pagetitle: "Where the years went"
+page-layout: article
+toc: false
+---
+
+<!-- Hero: flat bubblegum pink (Pop hero style). Title in ink, subtitle in poppy red. -->
+
+::::: {.hero-full .column-screen}
+
+```{=html}
+<div class="hero-motif hero-motif-wrap"><img src="images/motif.svg" alt=""></div>
+```
+
+:::: {.hero-inner}
+
+[Portfolio project · R · Quarto · vital statistics]{.eyebrow}
+
+# Where the years went. [What moved life expectancy in Canada, 2019 to 2024.]{.accent}
+
+Life expectancy at birth in Canada fell from 82.2 years in 2019 to 81.5 in 2021, then returned to 82.2 in 2024. Same number, different mix: this project breaks those changes down by cause of death and by age.
+
+[See the causes](causes.qmd){.btn .btn-accent} [How it was built](methods.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/canada-life-expectancy){.btn .btn-ghost}
+
+::::
+
+:::::
+
+:::: {.stat-row .lift}
+::: {.stat-box}
+[82.2]{.num}
+
+[years of life expectancy at birth in 2024, the same as in 2019 (82.2)]{.lab}
+:::
+::: {.stat-box}
+[−0.7]{.num}
+
+[years: the fall from 2019 to 2021]{.lab}
+:::
+::: {.stat-box}
+[+0.26]{.num}
+
+[years gained from lower cancer mortality, 2019 to 2024]{.lab}
+:::
+::: {.stat-box}
+[−0.12]{.num}
+
+[years lost to accidental poisonings, 2019 to 2024]{.lab}
+:::
+::::
+
+## Where the years went
+
+Each bar shows how much one group of causes added to (or took away from) life expectancy at birth between two years. Choose a period and a sex.
+
+```{ojs}
+//| echo: false
+import {eb, ebPlot, ebAccent} from "./js/eb_charts.js"
+red  = ebAccent("canada-life-expectancy", 1)
+pink = ebAccent("canada-life-expectancy", 2)
+
+ci = FileAttachment("data/processed/horiuchi_ci_by_cause.csv").csv({typed: true})
+
+// Published life expectancy at birth, StatCan table 13-10-0837-01
+e0 = ({
+  "2019": {"Both sexes": 82.22, "Males": 80.10, "Females": 84.32},
+  "2021": {"Both sexes": 81.50, "Males": 79.11, "Females": 83.91},
+  "2024": {"Both sexes": 82.16, "Males": 80.03, "Females": 84.29}
+})
+
+// Lower-case the first letter of a cause name for use mid-sentence (keeps "COVID-19", "COPD", and "Alzheimer's")
+lowerName = c => { const n = shortName[c] ?? c; return n.startsWith("COVID") ? n : n[0].toLowerCase() + n.slice(1) }
+
+// Shorter labels for the chart
+shortName = ({
+  "Influenza, pneumonia, and other acute lower respiratory infections": "Influenza and pneumonia",
+  "Chronic lower respiratory diseases": "Chronic lung diseases (COPD, asthma)",
+  "Cerebrovascular diseases": "Stroke",
+  "Dementia and Alzheimer's disease": "Dementia and Alzheimer's"
+})
+```
+
+```{ojs}
+//| echo: false
+viewof period = Inputs.radio(["2019 to 2021", "2021 to 2024", "2019 to 2024"], {value: "2019 to 2024", label: "Period"})
+viewof sexChoice = Inputs.radio(["Both sexes", "Females", "Males"], {value: "Both sexes", label: "Sex"})
+```
+
+```{ojs}
+//| echo: false
+waterfall = {
+  const [y1, y2] = period.split(" to ")
+  const start = e0[y1][sexChoice], end = e0[y2][sexChoice]
+  const rows = ci.filter(d => d.comparison === period && d.sex === sexChoice)
+    .sort((a, b) => b.estimate - a.estimate)
+  // Small difference between the decomposition (abridged life tables) and
+  // StatCan's published change, shown so the bars add up exactly
+  const resid = (end - start) - d3.sum(rows, d => d.estimate)
+  const all = [...rows, {cause_group: "Method difference", estimate: resid, lower_95: resid, upper_95: resid}]
+  let run = start
+  const steps = all.map(d => {
+    const s = {name: shortName[d.cause_group] ?? d.cause_group, x1: run, x2: run + d.estimate,
+               v: d.estimate, lo: d.lower_95, hi: d.upper_95,
+               kind: d.cause_group === "Method difference" ? "method" :
+                     d.cause_group === "Ill-defined causes" ? "illdef" :
+                     d.estimate >= 0 ? "gain" : "loss"}
+    run += d.estimate
+    return s
+  })
+  return {start, end, steps, y1, y2}
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const order = [`${waterfall.y1} life expectancy`, ...waterfall.steps.map(d => d.name), `${waterfall.y2} life expectancy`]
+  const ends = [
+    {name: order[0], x1: waterfall.start, label: waterfall.start.toFixed(2)},
+    {name: order[order.length - 1], x1: waterfall.end, label: waterfall.end.toFixed(2)}
+  ]
+  const lo = d3.min([waterfall.start, waterfall.end, ...waterfall.steps.flatMap(d => [d.x1, d.x2])])
+  const hi = d3.max([waterfall.start, waterfall.end, ...waterfall.steps.flatMap(d => [d.x1, d.x2])])
+  const pad = (hi - lo) * 0.25 + 0.05
+  const fills = {gain: eb.ink, loss: red, illdef: pink, method: eb.context}
+  const fmt = v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2)
+  return ebPlot(Plot, {
+    width: 900, height: 34 * order.length + 60, marginLeft: 250, marginRight: 70,
+    x: {domain: [lo - pad, hi + pad], label: "Life expectancy at birth (years)", grid: true},
+    y: {domain: order, label: null, grid: false},
+    marks: [
+      Plot.barX(waterfall.steps, {y: "name", x1: "x1", x2: "x2", fill: d => fills[d.kind], stroke: eb.ink, strokeWidth: 1,
+        title: d => `${d.name}: ${fmt(d.v)} years` + (d.kind === "method" ? "" : ` (95% CI ${fmt(d.lo)} to ${fmt(d.hi)})`)}),
+      Plot.text(waterfall.steps, {y: "name", x: d => Math.max(d.x1, d.x2), text: d => fmt(d.v), dx: 6, textAnchor: "start",
+        fontFamily: eb.mono, fontSize: 11, fill: eb.ink}),
+      Plot.dot(ends, {y: "name", x: "x1", r: 7, fill: eb.white, stroke: eb.ink, strokeWidth: 2}),
+      Plot.text(ends, {y: "name", x: "x1", text: "label", dx: 12, textAnchor: "start", fontWeight: 700, fill: eb.ink}),
+      Plot.ruleX([waterfall.start], {stroke: eb.ink, strokeDasharray: "3,3", strokeOpacity: 0.5})
+    ]
+  })
+}
+```
+
+```{=html}
+<div class="legend-row">
+  <span><i style="background:#111111"></i>Added years</span>
+  <span><i style="background:#E0002B"></i>Took away years</span>
+  <span><i style="background:#FFB8DA"></i>Ill-defined causes (many likely awaiting a coroner's finding)</span>
+  <span><i style="background:#C9C1B3"></i>Method difference</span>
+</div>
+```
+
+[Contributions from a Horiuchi decomposition of age- and cause-specific death rates (Statistics Canada tables 13-10-0392-01 and 13-10-0837-01). Hover over a bar for its 95% confidence interval. "Method difference" is the small gap between the decomposition's abridged life tables and Statistics Canada's published values. 2024 data are preliminary. See [Methods](methods.qmd).]{.small .text-muted}
+
+## What if?
+
+Raise or lower death rates from one or more causes, at every age, and see what happens to life expectancy at birth in 2024. Each slider is a percentage change from that cause's actual 2024 death rates: −100% means no deaths from that cause, 0% is 2024 as it happened, and +100% means twice as many. Or press "Set all to 2019 levels" to move every slider to the change that would bring that cause back to its 2019 age-standardized rate. (Ill-defined causes and the "all other causes" group aren't on the sliders and stay at their 2024 levels, so the result won't land exactly on 2019's 82.2 years.)
+
+```{ojs}
+//| echo: false
+calcRates = FileAttachment("data/processed/rates_for_calculator.csv").csv({typed: true})
+
+// Causes offered in the calculator (the two catch-all groups are left out)
+calcCauses = Array.from(new Set(calcRates.map(d => d.cause_group)))
+  .filter(c => !["All other causes", "Ill-defined causes"].includes(c)).sort()
+
+// Abridged life table, the same method as the R scripts: ages 0, 1 to 4,
+// 5-year groups to 85 to 89, and 90+. a0 from Coale-Demeny coefficients.
+lifeExp = (m, sex) => {
+  const a0m = 0.045 + 2.684 * m[0], a0f = 0.053 + 2.800 * m[0]
+  const a0 = sex === "Males" ? a0m : sex === "Females" ? a0f : (a0m + a0f) / 2
+  const k = m.length
+  let l = 1, total = 0
+  for (let i = 0; i < k; i++) {
+    if (i === k - 1) { total += l / m[i]; break }
+    const n = i === 0 ? 1 : i === 1 ? 4 : 5
+    const a = i === 0 ? a0 : i === 1 ? 1.5 : 2.5
+    const q = n * m[i] / (1 + (n - a) * m[i])
+    const d = l * q
+    total += n * l - (n - a) * d
+    l -= d
+  }
+  return total
+}
+
+// Rates for one year and sex as {cause: [20 age-specific rates]}
+ratesFor = (year, sex) => {
+  const out = {}
+  for (const d of calcRates.filter(r => r.year === year && r.sex === sex)) {
+    (out[d.cause_group] ??= Array(20).fill(0))[d.age_index - 1] = d.m
+  }
+  return out
+}
+```
+
+```{ojs}
+//| echo: false
+viewof calcSex = Inputs.radio(["Both sexes", "Females", "Males"], {value: "Both sexes", label: "Sex"})
+viewof preset = Inputs.button([
+  // Each press returns a new object, so pressing the same button twice still resets
+  ["Reset to 2024 (all 0%)", () => ({mode: "zero"})],
+  ["Set all to 2019 levels", () => ({mode: "2019"})]
+], {value: {mode: "zero"}})
+```
+
+```{ojs}
+//| echo: false
+// Percentage change that takes each cause from its 2024 age-standardized rate
+// back to its 2019 rate (rate ratio 2024 vs 2019 from 10_epi_measures.R).
+// COVID-19 had no deaths in 2019, so its 2019 level is -100%.
+rr = FileAttachment("data/processed/asmr_rate_ratios.csv").csv({typed: true})
+to2019 = sex => Object.fromEntries(calcCauses.map(c => {
+  if (c === "COVID-19") return [c, -100]
+  const r = rr.find(d => d.year === 2024 && d.sex === sex && d.cause_group === c)
+  return [c, r ? Math.round((1 / r.rate_ratio - 1) * 100) : 0]
+}))
+```
+
+```{ojs}
+//| echo: false
+viewof changes = {
+  // Re-created (with new starting values) when a preset button is pressed
+  const start = preset.mode === "2019" ? to2019(calcSex) : {}
+  return Inputs.form(Object.fromEntries(calcCauses.map(c => [c,
+    Inputs.range([-100, 100], {value: start[c] ?? 0, step: 1, label: shortName[c] ?? c, width: 180})])),
+    {template: inputs => htl.html`<div class="calc-head">Change from 2024 death rates at every age, % (0 = 2024 as it happened)</div>
+      <div class="calc-grid">${Object.values(inputs)}</div>`})
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const rates = ratesFor(2024, calcSex)
+  const causes = Object.keys(rates)
+  const baseModel = lifeExp(Array.from({length: 20}, (_, i) =>
+    d3.sum(causes, c => rates[c][i])), calcSex)
+  // Each cause's 2024 rates times its slider's change
+  const newRates = Array.from({length: 20}, (_, i) => d3.sum(causes, c =>
+    rates[c][i] * (1 + (changes[c] ?? 0) / 100)))
+  const newModel = lifeExp(newRates, calcSex)
+  const published = e0["2024"][calcSex]
+  const diff = newModel - baseModel
+  const sign = diff >= 0 ? "+" : "−"
+  const months = Math.abs(diff) * 12
+  const diffText = Math.abs(diff) < 0.005 ? "no change" :
+    months < 12 ? `${sign}${months.toFixed(1)} months` : `${sign}${Math.abs(diff).toFixed(2)} years`
+  const moved = calcCauses.filter(c => changes[c] !== 0)
+  const summary = moved.length === 0 ? "Move a slider or press a button to start." :
+    moved.map(c => `${lowerName(c)} ${changes[c] > 0 ? "+" : "−"}${Math.abs(changes[c])}%`).join(", ")
+  return html`<div class="whatif-card">
+    <div class="whatif-label">Life expectancy at birth, 2024 (${calcSex.toLowerCase()})</div>
+    <div class="whatif-num">${(published + diff).toFixed(2)} <span>years</span></div>
+    <div class="whatif-gain">${diffText}</div>
+    <div class="whatif-base">${summary}</div>
+    <div class="whatif-base">Actual: ${published.toFixed(2)} years</div>
+  </div>`
+}
+```
+
+[Calculated by rebuilding the 2024 life table with the changed death rates. It assumes that people spared from one cause face the same risks of other causes as everyone else (independent competing risks), so real gains from lowering a cause would likely be smaller. This is an illustration, not a forecast.]{.small .text-muted}

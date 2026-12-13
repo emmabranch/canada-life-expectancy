@@ -1,0 +1,183 @@
+---
+title: "Causes"
+subtitle: "Which causes of death added years to life expectancy, and which took them away"
+---
+
+```{ojs}
+//| echo: false
+import {eb, ebPlot} from "./js/eb_charts.js"
+import {nameOf, lowerName, colours, signed} from "./js/site.js"
+ci   = FileAttachment("data/processed/horiuchi_ci_by_cause.csv").csv({typed: true})
+sens = FileAttachment("data/processed/sensitivity_by_cause.csv").csv({typed: true})
+asmr = FileAttachment("data/processed/asmr_by_cause.csv").csv({typed: true})
+rr   = FileAttachment("data/processed/asmr_rate_ratios.csv").csv({typed: true})
+yll  = FileAttachment("data/processed/yll_by_cause.csv").csv({typed: true})
+periods = ["2019 to 2021", "2021 to 2024", "2019 to 2024"]
+```
+
+Between 2019 and 2024, lower death rates from cancers, heart diseases, and stroke added years to life expectancy at birth in Canada. COVID-19, accidental poisonings (mostly drug toxicity), and a rise in deaths with an ill-defined cause took years away. The two roughly cancelled out, so life expectancy in 2024 (82.16 years) was close to 2019 (82.22).
+
+## Contributions by cause
+
+Each dot is a cause's contribution to the change in life expectancy at birth, in years. The thin ink line is its 95% confidence interval. The wide pink band is the range across the sensitivity analysis, which reassigns deaths with an ill-defined cause in two different ways (see below).
+
+```{ojs}
+//| echo: false
+viewof sexC = Inputs.radio(["Both sexes", "Females", "Males"], {value: "Both sexes", label: "Sex"})
+viewof periodC = Inputs.radio(["All three", ...periods], {value: width < 640 ? "2019 to 2024" : "All three", label: "Period"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const shown = periodC === "All three" ? periods : [periodC]
+  const narrow = width < 640
+  const rows = ci.filter(d => d.sex === sexC && shown.includes(d.comparison)).map(d => {
+    const s = sens.find(x => x.comparison === d.comparison && x.sex === d.sex && x.cause_group === d.cause_group)
+    return {...d, name: nameOf(d.cause_group), lo_s: s?.range_low, hi_s: s?.range_high}
+  })
+  const order = rows.filter(d => d.comparison === (shown.includes("2019 to 2024") ? "2019 to 2024" : shown[0]))
+    .sort((a, b) => b.estimate - a.estimate).map(d => d.name)
+  const kind = d => d.cause_group === "Ill-defined causes" ? colours.pink : d.estimate >= 0 ? eb.ink : colours.red
+  return ebPlot(Plot, {
+    width: Math.min(width, 800), height: 60 + 30 * order.length, marginLeft: narrow ? 188 : 205, marginRight: 20,
+    fx: {domain: shown, label: null, padding: 0.12},
+    x: {label: "Years of life expectancy", grid: true, ticks: 4, tickFormat: v => signed(v, 1)},
+    y: {domain: order, label: null, grid: false},
+    marks: [
+      Plot.ruleX([0], {stroke: eb.ink}),
+      Plot.ruleY(rows, {fx: "comparison", y: "name", x1: "lo_s", x2: "hi_s", stroke: colours.pink, strokeWidth: 12, strokeOpacity: 0.9}),
+      Plot.ruleY(rows, {fx: "comparison", y: "name", x1: "lower_95", x2: "upper_95", stroke: eb.ink, strokeWidth: 1.5}),
+      Plot.dot(rows, {fx: "comparison", y: "name", x: "estimate", r: 5, fill: kind, stroke: eb.ink, strokeWidth: 1.2,
+        title: d => `${d.name}, ${d.comparison}: ${signed(d.estimate)} years\n95% CI ${signed(d.lower_95)} to ${signed(d.upper_95)}\nSensitivity range ${signed(d.lo_s)} to ${signed(d.hi_s)}`})
+    ]
+  })
+}
+```
+
+```{=html}
+<div class="legend-row">
+  <span><i style="background:#111111;border-radius:50%"></i>Added years</span>
+  <span><i style="background:#E0002B;border-radius:50%"></i>Took away years</span>
+  <span><i style="background:#FFB8DA;border-radius:50%"></i>Ill-defined causes</span>
+  <span><i style="background:#FFB8DA;height:8px;width:22px"></i>Sensitivity range</span>
+</div>
+```
+
+[Horiuchi decomposition of age- and cause-specific death rates from Statistics Canada table 13-10-0392-01. Confidence intervals from 1,000 Monte Carlo simulations of the death counts. Hover over a dot for exact values. 2024 data are preliminary.]{.small .text-muted}
+
+### What holds up, and what doesn't
+
+- **Consistent across all three analyses (2019 to 2024, both sexes):** gains from cancers (+0.16 to +0.26 years), heart diseases (+0.07 to +0.11), and stroke (+0.05 to +0.06); losses from COVID-19 (−0.14 to −0.15) and accidental poisonings (−0.12 to −0.29).
+- **Not consistent:** suicide (+0.02 to +0.09) and other unintentional injuries (−0.06 to +0.02). These depend on how deaths with an ill-defined cause are reassigned, so they are reported as uncertain.
+- **2019 to 2021:** COVID-19 was the largest single contributor to the fall (−0.51 years), followed by accidental poisonings (−0.24) and ill-defined causes (−0.31).
+
+::: {.callout-note appearance="simple"}
+## Why "ill-defined causes" matters
+
+Deaths coded to symptoms or an unknown cause (ICD-10 chapter R) rose from 4,241 in 2019 to 12,683 in 2024. Statistics Canada notes that this group includes deaths still under investigation by a coroner or medical examiner, which are usually recoded to a specific cause once the investigation ends (verify). Some of these are likely to be injuries, including drug toxicity deaths and suicides. Until they are recoded, injury causes look smaller than they are, and "ill-defined" looks larger. The sensitivity analysis reassigns these deaths (A) in proportion to all other causes, and (B) at ages 15 to 64, to injuries only.
+:::
+
+## Death rates over time
+
+Age-standardized death rates remove the effect of an ageing population, so years can be compared fairly. Choose a cause.
+
+```{ojs}
+//| echo: false
+causeOpts = ["All causes", ...Array.from(new Set(asmr.map(d => d.cause_group))).filter(c => c !== "All causes").sort()]
+viewof causeT = Inputs.select(causeOpts, {value: "Accidental poisoning", label: "Cause", format: nameOf})
+viewof sexT = Inputs.radio(["Both sexes", "Females", "Males"], {value: "Both sexes", label: "Sex"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const rows = asmr.filter(d => d.cause_group === causeT && d.sex === sexT)
+  const marks2 = rows.filter(d => [2019, 2024].includes(d.year))
+  return ebPlot(Plot, {
+    width: 800, height: 360, marginLeft: 56, marginRight: 30,
+    x: {label: null, tickFormat: d => String(d), domain: [2000, 2024]},
+    y: {label: "Deaths per 100,000 (age-standardized)", zero: true},
+    marks: [
+      Plot.areaY(rows, {x: "year", y1: "lower", y2: "upper", fill: colours.pink, fillOpacity: 0.8}),
+      Plot.ruleX([2019.5], {stroke: eb.muted, strokeDasharray: "3,3"}),
+      Plot.text([{x: 2019.5}], {x: "x", frameAnchor: "top", text: () => "pandemic years →", dx: 4, textAnchor: "start", fill: eb.muted, fontSize: 11}),
+      Plot.lineY(rows, {x: "year", y: "asmr", stroke: colours.red, strokeWidth: 2.5}),
+      Plot.dot(rows, {x: "year", y: "asmr", r: 2.5, fill: colours.red,
+        title: d => `${d.year}: ${d.asmr.toFixed(1)} per 100,000 (95% CI ${d.lower.toFixed(1)} to ${d.upper.toFixed(1)})\n${d.deaths_total.toLocaleString()} deaths`}),
+      Plot.dot(marks2, {x: "year", y: "asmr", r: 6, fill: eb.white, stroke: eb.ink, strokeWidth: 2}),
+      Plot.text(marks2.filter(d => d.year === 2019), {x: "year", y: "asmr", text: d => d.asmr.toFixed(1), dy: -14, dx: -12, fontWeight: 700, fill: eb.ink}),
+      Plot.text(marks2.filter(d => d.year === 2024), {x: "year", y: "asmr", text: d => d.asmr.toFixed(1), dy: -14, fontWeight: 700, fill: eb.ink})
+    ]
+  })
+}
+```
+
+[Direct standardization to Canada's 2011 population; pink band is the 95% confidence interval (gamma method). Hover over a point for the number of deaths.]{.small .text-muted}
+
+## Rate ratios compared with 2019
+
+A rate ratio above 1 means a higher age-standardized death rate than in 2019; below 1 means lower.
+
+```{ojs}
+//| echo: false
+viewof sexR = Inputs.radio(["Both sexes", "Females", "Males"], {value: "Both sexes", label: "Sex"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const rows = rr.filter(d => d.sex === sexR).map(d => ({...d, name: nameOf(d.cause_group), yr: String(d.year)}))
+  const order = rows.filter(d => d.year === 2024).sort((a, b) => b.rate_ratio - a.rate_ratio).map(d => d.name)
+  return ebPlot(Plot, {
+    width: 800, height: 50 + 34 * order.length, marginLeft: 205, marginRight: 60,
+    x: {type: "log", label: "Rate ratio vs 2019 (log scale)", grid: true, ticks: [0.5, 0.75, 1, 1.5, 2, 3], tickFormat: d => d},
+    y: {domain: order, label: null, grid: false},
+    marks: [
+      Plot.ruleX([1], {stroke: eb.ink}),
+      Plot.ruleY(rows, {y: "name", x1: "rr_lower", x2: "rr_upper", stroke: eb.ink, dy: d => d.year === 2021 ? -6 : 6}),
+      Plot.dot(rows, {y: "name", x: "rate_ratio", r: 5, dy: d => d.year === 2021 ? -6 : 6,
+        fill: d => d.year === 2021 ? colours.pink : colours.red, stroke: eb.ink, symbol: d => d.year === 2021 ? "circle" : "diamond",
+        title: d => `${d.name}, ${d.year} vs 2019: ${d.rate_ratio.toFixed(2)} (95% CI ${d.rr_lower.toFixed(2)} to ${d.rr_upper.toFixed(2)})`}),
+      Plot.text(rows.filter(d => d.year === 2024), {y: "name", frameAnchor: "right", text: d => d.rate_ratio.toFixed(2), dx: 52, textAnchor: "end", fontWeight: 700, fill: eb.ink}),
+      Plot.text(["2024"], {frameAnchor: "top-right", dx: 52, dy: -14, textAnchor: "end", fill: eb.muted})
+    ]
+  })
+}
+```
+
+```{=html}
+<div class="legend-row">
+  <span><i style="background:#FFB8DA;border-radius:50%"></i>2021 vs 2019 (circle)</span>
+  <span><i style="background:#E0002B;transform:rotate(45deg)"></i>2024 vs 2019 (diamond)</span>
+</div>
+```
+
+[COVID-19 is not shown because there were no COVID-19 deaths in 2019. 95% confidence intervals from the log-normal approximation.]{.small .text-muted}
+
+## Years of life lost
+
+Years of life lost add up the remaining life expectancy of everyone who died of a cause, so deaths at younger ages count for more. Rates are per 100,000 people, using the 2019 Canadian life table as the reference.
+
+```{ojs}
+//| echo: false
+viewof sexY = Inputs.radio(["Both sexes", "Females", "Males"], {value: "Both sexes", label: "Sex"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const causes = Array.from(new Set(yll.map(d => d.cause_group)))
+  const get = (c, y) => yll.find(d => d.cause_group === c && d.year === y && d.sex === sexY)
+  const rows = causes.map(c => ({cause: nameOf(c), y19: get(c, 2019)?.yll_per_100k, y21: get(c, 2021)?.yll_per_100k,
+                                 y24: get(c, 2024)?.yll_per_100k, perDeath: get(c, 2024)?.yll_per_death}))
+    .sort((a, b) => b.y24 - a.y24)
+  const f = v => v == null ? "" : Math.round(v).toLocaleString()
+  return html`<table class="table yll-table">
+    <thead><tr><th>Cause</th><th>2019</th><th>2021</th><th>2024</th><th>Years lost per death, 2024</th></tr></thead>
+    <tbody>${rows.map(r => html`<tr><td>${r.cause}</td><td>${f(r.y19)}</td><td>${f(r.y21)}</td><td>${f(r.y24)}</td><td>${r.perDeath ? r.perDeath.toFixed(1) : ""}</td></tr>`)}</tbody>
+  </table>`
+}
+```
+
+[Years of life lost per 100,000 people. Accidental poisonings and suicide cost the most years per death, because they happen at younger ages.]{.small .text-muted}

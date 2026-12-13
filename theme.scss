@@ -1,0 +1,108 @@
+/*-- scss:defaults --*/
+/* Fonts, navbar, headings, links, footer, hero, stat boxes, and buttons come
+   from the shared brand kit (_brand.yml and brand.scss). This file keeps only
+   what is special to this site. */
+
+/*-- scss:rules --*/
+
+/* ---------- Project colours: poppy red and bubblegum pink, Pop hero style ----------
+   main poppy red #E0002B (links, heading bars, charts; white on red 5.0:1,
+     red on paper 4.3:1 so large text and fills only, red on pink 3.1:1 large text only)
+   light pink #FFD6E8 (fills and chart tints; on ink 14.4:1)
+   pop bubblegum #FFB8DA (hero fill and chart fills only; ink text 11.8:1,
+     never text on paper) */
+:root {
+  --eb-accent: #E0002B;
+  --eb-accent-2: #FFB8DA;
+  --eb-accent-light: #FFD6E8;
+  --eb-pop: #FFB8DA;
+  /* Pop hero style: hero in the pop colour, ink title, red subtitle, ink button */
+  --eb-hero-shade: 255, 184, 218;
+  --eb-hero-ink: #111111;
+  --eb-hero-accent: var(--eb-accent);
+  --eb-hero-btn: #111111;
+  --eb-hero-btn-ink: #F3EEE3;
+  --eb-hero-btn-shadow: #111111;
+  --eb-stripe: var(--eb-accent);
+}
+
+/* ---------- Hero: flat bubblegum (no background image) ---------- */
+.hero-full { background-color: #FFB8DA; }
+
+/* ---------- Stat boxes: red, ink, pink, dark red ---------- */
+.stat-box:nth-child(1) { border-top-color: #E0002B; }
+.stat-box:nth-child(2) { border-top-color: #111111; }
+.stat-box:nth-child(3) { border-top-color: #FFB8DA; }
+.stat-box:nth-child(4) { border-top-color: #8C001B; }
+
+/* ---------- Spacing ---------- */
+h3 { margin-top: 1.8rem; }
+html { scroll-padding-top: 70px; }
+
+/* ---------- Hero badge: round div so the motif is not clipped ---------- */
+.hero-motif-wrap { padding: 16px; }
+.hero-motif-wrap img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 700px) { .hero-motif-wrap { padding: 10px; } }
+
+/* ---------- Waterfall legend ---------- */
+.legend-row { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.85rem; margin: 0.2rem 0 0.6rem; }
+.legend-row span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend-row i { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #111111; }
+
+/* ---------- "What if?" card ---------- */
+.whatif-card { background: #FFFFFF; border: 3px solid #111111; border-top: 12px solid #E0002B;
+  box-shadow: 6px 6px 0 #111111; padding: 1.1rem 1.4rem; margin: 0.8rem 0 1rem; max-width: 560px; }
+.whatif-label { font-family: "Space Mono", ui-monospace, monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.whatif-num { font-size: 3rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.whatif-num span { font-size: 1.2rem; font-weight: 600; }
+.whatif-gain { font-size: 1.05rem; font-weight: 700; margin-top: 0.2rem; }
+.whatif-base { font-size: 0.88rem; color: #5A544A; margin-top: 0.3rem; }
+
+/* ---------- "What if?" calculator: slider grid ---------- */
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0.2rem 1.5rem; margin: 0.4rem 0 0.6rem; }
+.calc-grid form { margin: 0; }
+.calc-grid label { font-size: 0.85rem; }
+.calc-grid input[type=range], .cell-output-display input[type=range] { accent-color: #E0002B; }
+
+/* Buttons from Observable Inputs (e.g. "Reset all"): brand ghost button */
+.cell-output-display button, .observablehq button {
+  background: #FFFFFF !important; color: #111111 !important; border: 2px solid #111111 !important;
+  box-shadow: 3px 3px 0 #111111; border-radius: 0; font-weight: 700; padding: 0.35rem 0.9rem; cursor: pointer;
+}
+.cell-output-display button:hover, .observablehq button:hover { background: #FFD23F !important; }
+.calc-head { font-family: "Space Mono", ui-monospace, monospace; font-size: 0.78rem; text-transform: uppercase;
+  letter-spacing: 0.04em; margin: 0.6rem 0 0.2rem; }
+.cell-output-display input[type=checkbox] { accent-color: #E0002B; }
+/* Side-by-side Inputs buttons (Reset and 2019): spaced, wrapping, and with
+   room for their hard shadows so the cell never needs a scrollbar */
+.cell-output-display form:has(> button) { display: flex; flex-wrap: wrap; gap: 0.9rem;
+  padding: 0 6px 6px 0; width: auto; max-width: 100%; }
+.cell-output-display form:has(> button) button { margin: 0 !important; }
+.cell-output-display:has(form > button) { overflow: visible !important; }
+
+/* ---------- Tables ---------- */
+.yll-table { max-width: 760px; font-size: 0.92rem; }
+.yll-table td:not(:first-child), .yll-table th:not(:first-child) { text-align: right; font-family: "Space Mono", ui-monospace, monospace; }
+
+/* ---------- Observable Plot colour legends: paper, not white ---------- */
+.cell-output-display svg[class*="-ramp"],
+.cell-output-display div[class*="-swatches"] { background: transparent !important; }
+
+/* ---------- Your numbers ---------- */
+.you-lead { font-size: 1.25rem; line-height: 1.5; margin: 1rem 0 1.25rem; max-width: 46rem; }
+.you-cards { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0.9rem; margin-bottom: 1.5rem; }
+.you-card { background: #FFFFFF; border: 2px solid #111111; box-shadow: 4px 4px 0 #111111; padding: 0.9rem 1rem; }
+.you-card.main { background: #FFB8DA; }
+.you-year { font-family: "Space Mono", ui-monospace, monospace; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.you-num { font-size: 2.6rem; font-weight: 800; line-height: 1.1; }
+.you-card:not(.main) .you-num { font-size: 1.8rem; }
+.you-sub { font-size: 0.9rem; }
+.you-grids { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin: 0.5rem 0 1rem; }
+.you-grid-head { font-family: "Space Mono", ui-monospace, monospace; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.you-grid-num { font-size: 2rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.3rem; }
+.you-grid-num span { font-size: 1rem; font-weight: 400; }
+.you-grid-note { font-size: 0.85rem; color: #5A544A; margin-top: 0.3rem; min-height: 1.2em; }
+@media (max-width: 640px) { .you-cards { grid-template-columns: 1fr 1fr; } .you-card.main { grid-column: 1 / -1; } }
+
+/* ---------- Code blocks: one outer box only (no inner border when scrolling) ---------- */
+div.sourceCode pre, div.sourceCode pre.sourceCode { border: none !important; box-shadow: none !important; margin: 0; }

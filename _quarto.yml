@@ -1,0 +1,81 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - causes.qmd
+    - ages.qmd
+    - sex-gap.qmd
+    - provinces.qmd
+    - your-numbers.qmd
+    - methods.qmd
+    - resources.qmd
+    - about.qmd
+  resources:
+    - .nojekyll
+    - images/motif.svg
+    - images/favicon.png
+    - js/*.js
+    - data/processed/horiuchi_ci_by_cause.csv
+    - data/processed/rates_for_calculator.csv
+    - data/processed/asmr_rate_ratios.csv
+    - data/processed/sensitivity_by_cause.csv
+    - data/processed/asmr_by_cause.csv
+    - data/processed/yll_by_cause.csv
+    - data/processed/horiuchi_ci_by_age.csv
+    - data/processed/horiuchi_age_cause.csv
+    - data/processed/lifespan_variation.csv
+    - data/processed/arriaga_provinces.csv
+    - data/processed/life_tables_site.csv
+
+website:
+  title: "Where the years went"
+  site-url: https://emmabranch.github.io/canada-life-expectancy/
+  repo-url: https://github.com/emmabranch/canada-life-expectancy
+  favicon: images/favicon.png
+  description: "Which causes of death and which ages moved life expectancy in Canada from 2019 to 2024, using Arriaga and Horiuchi decomposition of Statistics Canada vital statistics."
+  navbar:
+    logo: images/motif.svg
+    logo-alt: ""
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: causes.qmd
+        text: Causes
+      - href: ages.qmd
+        text: Ages
+      - href: sex-gap.qmd
+        text: Sex gap
+      - href: provinces.qmd
+        text: Provinces
+      - href: your-numbers.qmd
+        text: Your numbers
+      - href: methods.qmd
+        text: Methods
+      - href: resources.qmd
+        text: Resources
+      - href: about.qmd
+        text: About
+    right:
+      - icon: github
+        href: https://github.com/emmabranch/canada-life-expectancy
+        aria-label: Code on GitHub
+  page-footer:
+    center: "Personal project by Emma Branch. Adapted from Statistics Canada data under the Statistics Canada Open Licence. This does not constitute an endorsement by Statistics Canada of this product."
+
+format:
+  html:
+    theme: [flatly, brand, brand.scss, theme.scss]
+    include-after-body: footer.html
+    toc: false
+
+knitr:
+  opts_chunk:
+    dev: "ragg_png"
+    fig.retina: 3
+
+execute:
+  echo: false
+  freeze: auto
+  warning: false
+  message: false

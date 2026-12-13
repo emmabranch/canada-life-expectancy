@@ -1,0 +1,16 @@
+---
+title: "About"
+subtitle: "Why this project, and who made it"
+---
+
+## Why life expectancy?
+
+Life expectancy at birth in Canada was almost the same in 2024 as in 2019. That single number hides large changes underneath: fewer deaths from cancers and heart disease, more deaths from COVID-19 and drug toxicity, and a rise in deaths whose cause was not yet known. This project uses demographic decomposition to show which causes of death and which ages moved life expectancy in each direction, with honest uncertainty, and lets readers explore the numbers for themselves.
+
+## About the author
+
+Emma Branch is an epidemiologist and PhD candidate in Population and Public Health at the University of British Columbia. She also runs [Source to Sea Data](https://sourcetoseadata.ca/), a small independent data consultancy. This is a personal project. More projects: [emmabranch.github.io](https://emmabranch.github.io/).
+
+This site is not affiliated with or endorsed by Statistics Canada. The data are theirs; the analysis and interpretation are mine.
+
+This project was made on the territories of the Coast Salish peoples, including the kʷikʷəƛ̓əm (Kwikwetlem) First Nation.

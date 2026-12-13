@@ -1,0 +1,339 @@
+
+===== 13-10-0837-01 life tables =====
+Rows: 1348650 
+Years: 1980 to 2024 
+
+-- GEO ( 10 values ) --
+  Canada
+  Newfoundland and Labrador
+  Nova Scotia
+  New Brunswick
+  Quebec
+  Ontario
+  Manitoba
+  Saskatchewan
+  Alberta
+  British Columbia
+
+-- Age group ( 111 values ) --
+  0 years
+  1 year
+  2 years
+  3 years
+  4 years
+  5 years
+  6 years
+  7 years
+  8 years
+  9 years
+  10 years
+  11 years
+  12 years
+  13 years
+  14 years
+  15 years
+  16 years
+  17 years
+  18 years
+  19 years
+  20 years
+  21 years
+  22 years
+  23 years
+  24 years
+  25 years
+  26 years
+  27 years
+  28 years
+  29 years
+  30 years
+  31 years
+  32 years
+  33 years
+  34 years
+  35 years
+  36 years
+  37 years
+  38 years
+  39 years
+  40 years
+  41 years
+  42 years
+  43 years
+  44 years
+  45 years
+  46 years
+  47 years
+  48 years
+  49 years
+  50 years
+  51 years
+  52 years
+  53 years
+  54 years
+  55 years
+  56 years
+  57 years
+  58 years
+  59 years
+  60 years
+  61 years
+  62 years
+  63 years
+  64 years
+  65 years
+  66 years
+  67 years
+  68 years
+  69 years
+  70 years
+  71 years
+  72 years
+  73 years
+  74 years
+  75 years
+  76 years
+  77 years
+  78 years
+  79 years
+  80 years
+  81 years
+  82 years
+  83 years
+  84 years
+  85 years
+  86 years
+  87 years
+  88 years
+  89 years
+  90 years
+  91 years
+  92 years
+  93 years
+  94 years
+  95 years
+  96 years
+  97 years
+  98 years
+  99 years
+  100 years
+  101 years
+  102 years
+  103 years
+  104 years
+  105 years
+  106 years
+  107 years
+  108 years
+  109 years
+  110 years and over
+
+-- Sex ( 3 values ) --
+  Both sexes
+  Males
+  Females
+
+-- Element ( 9 values ) --
+  Number of survivors at age x (lx)
+  Number of deaths between age x and x+1 (dx)
+  Death probability between age x and x+1 (qx)
+  Margin of error of the death probability (m.e.(qx))
+  Probability of survival between age x and x+1 (px)
+  Number of life years lived between age x and x+1 (Lx)
+  Cumulative number of life years lived beyond age x (Tx)
+  Life expectancy (in years) at age x (ex)
+  Margin of error of the life expectancy (m.e.(ex))
+
+-- STATUS symbols (count of rows) --
+
+     ..    <NA> 
+   1350 1347300 
+
+===== 13-10-0392-01 deaths by grouped cause =====
+Rows: 458700 
+Years: 2000 to 2024 
+
+-- GEO ( 1 values ) --
+  Canada, place of residence
+
+-- Age at time of death ( 22 values ) --
+  Age at time of death, all ages
+  Age at time of death, under 1 year
+  Age at time of death, 1 to 4 years
+  Age at time of death, 5 to 9 years
+  Age at time of death, 10 to 14 years
+  Age at time of death, 15 to 19 years
+  Age at time of death, 20 to 24 years
+  Age at time of death, 25 to 29 years
+  Age at time of death, 30 to 34 years
+  Age at time of death, 35 to 39 years
+  Age at time of death, 40 to 44 years
+  Age at time of death, 45 to 49 years
+  Age at time of death, 50 to 54 years
+  Age at time of death, 55 to 59 years
+  Age at time of death, 60 to 64 years
+  Age at time of death, 65 to 69 years
+  Age at time of death, 70 to 74 years
+  Age at time of death, 75 to 79 years
+  Age at time of death, 80 to 84 years
+  Age at time of death, 85 to 89 years
+  Age at time of death, 90 years and over
+  Age at time of death, not stated
+
+-- Sex ( 3 values ) --
+  Both sexes
+  Males
+  Females
+
+-- Cause of death (ICD-10) ( 142 values ) --
+  Total, all causes of death
+  Salmonella infections
+  Shigellosis and amoebiasis
+  Certain other intestinal infections
+  Tuberculosis
+  Respiratory tuberculosis
+  Other tuberculosis
+  Whooping cough
+  Scarlet fever and erysipelas
+  Meningococcal infection
+  Sepsis
+  Syphilis
+  Acute poliomyelitis
+  Arthropod-borne viral encephalitis
+  Measles
+  Viral hepatitis
+  NA
+  Malaria
+  Other and unspecified infectious and parasitic diseases and their sequelae
+  Malignant neoplasms
+  Malignant neoplasms of lip, oral cavity and pharynx
+  Malignant neoplasm of oesophagus
+  Malignant neoplasm of stomach
+  Malignant neoplasms of colon, rectum and anus
+  Malignant neoplasm of liver and intrahepatic bile ducts
+  Malignant neoplasm of pancreas
+  Malignant neoplasm of larynx
+  Malignant neoplasms of trachea, bronchus and lung
+  Malignant melanoma of skin
+  Malignant neoplasm of breast
+  Malignant neoplasm of cervix uteri
+  Malignant neoplasms of corpus uteri and uterus, part unspecified
+  Malignant neoplasm of ovary
+  Malignant neoplasm of prostate
+  Malignant neoplasms of kidney and renal pelvis
+  Malignant neoplasm of bladder
+  Malignant neoplasms of meninges, brain and other parts of central nervous system
+  Malignant neoplasms of lymphoid, haematopoietic and related tissue
+  Hodgkin's disease
+  Non-Hodgkin's lymphoma
+  Leukaemia
+  Multiple myeloma and immunoproliferative neoplasms
+  Other and unspecified malignant neoplasms of lymphoid, haematopoietic and related tissue
+  All other and unspecified malignant neoplasms
+  In situ neoplasms, benign neoplasms and neoplasms of uncertain or unknown behaviour
+  Anaemias
+  Diabetes mellitus
+  Nutritional deficiencies
+  Malnutrition
+  Other nutritional deficiencies
+  Dementia
+  Vascular dementia
+  Unspecified dementia
+  Meningitis
+  Parkinson's disease
+  Alzheimer's disease
+  Major cardiovascular diseases
+  Diseases of heart
+  Acute rheumatic fever and chronic rheumatic heart diseases
+  Hypertensive heart disease
+  Hypertensive heart and renal disease
+  Ischaemic heart diseases
+  Acute myocardial infarction
+  Other acute ischaemic heart diseases
+  Other forms of chronic ischaemic heart disease
+  Atherosclerotic cardiovascular disease, so described
+  All other forms of chronic ischaemic heart disease
+  Other heart diseases
+  Acute and subacute endocarditis
+  Diseases of pericardium and acute myocarditis
+  Heart failure
+  All other forms of heart disease
+  Essential hypertension and hypertensive renal disease
+  Cerebrovascular diseases
+  Atherosclerosis
+  Other diseases of circulatory system
+  Aortic aneurysm and dissection
+  Other diseases of arteries, arterioles and capillaries
+  Other disorders of circulatory system
+  Influenza and pneumonia
+  Influenza
+  Pneumonia
+  Other acute lower respiratory infections
+  Acute bronchitis and bronchiolitis
+  Unspecified acute lower respiratory infection
+  Chronic lower respiratory diseases
+  Bronchitis, chronic and unspecified
+  Emphysema
+  Asthma
+  Other chronic lower respiratory diseases
+  Pneumoconioses and chemical effects
+  Pneumonitis due to solids and liquids
+  Other diseases of respiratory system
+  Peptic ulcer
+  Diseases of appendix
+  Hernia
+  Chronic liver disease and cirrhosis
+  Alcoholic liver disease
+  Other chronic liver disease and cirrhosis
+  Cholelithiasis and other disorders of gallbladder
+  Nephritis, nephrotic syndrome and nephrosis
+  Acute and rapidly progressive nephritic and nephrotic syndrome
+  Chronic glomerulonephritis, nephritis and nephropathy not specified as acute or chronic, and renal sclerosis unspecified
+  Renal failure
+  Other disorders of kidney
+  Infections of kidney
+  Hyperplasia of prostate
+  Inflammatory diseases of female pelvic organs
+  Pregnancy, childbirth and the puerperium
+  Pregnancy with abortive outcome
+  Other complications of pregnancy, childbirth and the puerperium
+  Certain conditions originating in the perinatal period
+  Congenital malformations, deformations and chromosomal abnormalities
+  Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified
+  COVID-19
+  All other diseases (residual)
+  Accidents (unintentional injuries)
+  Transport accidents
+  Motor vehicle accidents
+  Other land transport accidents
+  Water, air and space, and other and unspecified transport accidents and their sequelae
+  Nontransport accidents
+  Falls
+  Accidental discharge of firearms
+  Accidental drowning and submersion
+  Accidental exposure to smoke, fire and flames
+  Accidental poisoning and exposure to noxious substances
+  Other and unspecified nontransport accidents and their sequelae
+  Intentional self-harm (suicide)
+  Intentional self-poisoning by and exposure to chemicals and noxious substances
+  Intentional self-harm (suicide) by discharge of firearms
+  Intentional self-harm (suicide) by other and unspecified means and their sequelae
+  Assault (homicide)
+  Assault (homicide) by discharge of firearms
+  Assault (homicide) by other and unspecified means and their sequelae
+  Events of undetermined intent
+  Poisoning by and exposure to chemicals and noxious substances, undetermined intent
+  Discharge of firearms, undetermined intent
+  Other and unspecified events of undetermined intent and their sequelae
+  Legal intervention
+  Operations of war and their sequelae
+  Complications of medical and surgical care
+
+-- Characteristics ( 2 values ) --
+  Number of deaths
+  Age-specific mortality rate per 100,000 population
+
+-- STATUS symbols (count of rows) --
+
+    ..   <NA> 
+  2640 456060 

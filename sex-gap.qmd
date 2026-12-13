@@ -1,0 +1,170 @@
+---
+title: "Sex gap"
+subtitle: "Why women in Canada live about four years longer than men, and what changed"
+---
+
+```{ojs}
+//| echo: false
+import {eb, ebPlot} from "./js/eb_charts.js"
+import {nameOf, colours, signed, ageShort} from "./js/site.js"
+ci   = FileAttachment("data/processed/horiuchi_ci_by_cause.csv").csv({typed: true})
+sens = FileAttachment("data/processed/sensitivity_by_cause.csv").csv({typed: true})
+ac   = FileAttachment("data/processed/horiuchi_age_cause.csv").csv({typed: true})
+lv   = FileAttachment("data/processed/lifespan_variation.csv").csv({typed: true})
+gapSex = "Female minus male"
+ageOrder = Array.from(new Set(ac.map(d => d.age_group)))
+```
+
+In 2024, life expectancy at birth in Canada was 84.29 years for females and 80.03 years for males, a gap of 4.26 years. The gap narrowed from 7.20 years in 1980 to a low of 4.03 in 2015, widened to 4.80 in 2021, and has narrowed again since.
+
+The overall size of the gap in 2024 was almost the same as in 2019 (4.22 years), but what it is made of changed. Heart diseases and cancers made up less of it, and accidental poisonings and ill-defined causes made up more.
+
+## The gap over time
+
+```{ojs}
+//| echo: false
+{
+  const ca = lv.filter(d => d.geo === "Canada" && d.sex !== "Both sexes")
+  const wide = d3.rollups(ca, v => ({f: v.find(d => d.sex === "Females").e0, m: v.find(d => d.sex === "Males").e0}), d => d.year)
+    .map(([year, v]) => ({year, ...v, gap: v.f - v.m})).sort((a, b) => a.year - b.year)
+  const lab = wide.filter(d => [1980, 2015, 2021, 2024].includes(d.year))
+  const last = wide[wide.length - 1]
+  return ebPlot(Plot, {
+    width: Math.min(width, 800), height: 380, marginLeft: 48, marginRight: 70,
+    x: {label: null, tickFormat: d => String(d), domain: [1978, 2024]},
+    y: {label: "Life expectancy at birth (years)", grid: true, domain: [70, 86]},
+    marks: [
+      Plot.areaY(wide, {x: "year", y1: "m", y2: "f", fill: colours.light, fillOpacity: 0.9}),
+      Plot.lineY(wide, {x: "year", y: "f", stroke: colours.red, strokeWidth: 2.5}),
+      Plot.lineY(wide, {x: "year", y: "m", stroke: eb.ink, strokeWidth: 2.5}),
+      Plot.text([last], {x: "year", y: "f", text: () => "Females", dx: 8, textAnchor: "start", fill: colours.red, fontWeight: 700}),
+      Plot.text([last], {x: "year", y: "m", text: () => "Males", dx: 8, textAnchor: "start", fill: eb.ink, fontWeight: 700}),
+      Plot.ruleX(lab, {x: "year", y1: "m", y2: "f", stroke: eb.ink, strokeDasharray: "2,2"}),
+      Plot.text(lab, {x: "year", y: d => (d.f + d.m) / 2, text: d => `${d.gap.toFixed(2)}`, fill: eb.ink, fontWeight: 700,
+        stroke: colours.light, strokeWidth: 4, paintOrder: "stroke"}),
+      Plot.tip(wide, Plot.pointerX({x: "year", y: "f",
+        title: d => `${d.year}\nFemales ${d.f.toFixed(2)}\nMales ${d.m.toFixed(2)}\nGap ${d.gap.toFixed(2)} years`}))
+    ]
+  })
+}
+```
+
+[The pink band is the gap between females and males. Labels show the gap, in years, in 1980, 2015 (the smallest gap), 2021 (the largest since 2003), and 2024. Statistics Canada table 13-10-0837-01.]{.small .text-muted}
+
+## What makes up the gap
+
+Each dot shows how many years of the female advantage come from differences in death rates from one cause. Positive means males die of that cause at higher rates; negative means females do.
+
+```{ojs}
+//| echo: false
+{
+  const rows = ci.filter(d => d.sex === gapSex).map(d => {
+    const s = sens.find(x => x.comparison === d.comparison && x.sex === d.sex && x.cause_group === d.cause_group)
+    return {...d, name: nameOf(d.cause_group), yr: d.comparison.slice(-4), lo_s: s?.range_low, hi_s: s?.range_high}
+  })
+  const order = rows.filter(d => d.yr === "2024").sort((a, b) => b.estimate - a.estimate).map(d => d.name)
+  const r24 = rows.filter(d => d.yr === "2024")
+  return ebPlot(Plot, {
+    width: Math.min(width, 800), height: 60 + 32 * order.length, marginLeft: width < 640 ? 194 : 205, marginRight: 20,
+    x: {label: "Years of the female advantage", grid: true, tickFormat: v => signed(v, 1)},
+    y: {domain: order, label: null, grid: false},
+    marks: [
+      Plot.ruleX([0], {stroke: eb.ink}),
+      Plot.ruleY(r24, {y: "name", x1: "lo_s", x2: "hi_s", stroke: colours.pink, strokeWidth: 12, strokeOpacity: 0.9}),
+      Plot.link(order.map(n => ({n, a: rows.find(d => d.name === n && d.yr === "2019").estimate, b: rows.find(d => d.name === n && d.yr === "2024").estimate})),
+        {y1: "n", y2: "n", x1: "a", x2: "b", stroke: eb.muted, strokeWidth: 1}),
+      Plot.dot(rows.filter(d => d.yr === "2019"), {y: "name", x: "estimate", r: 5, fill: eb.white, stroke: eb.ink, strokeWidth: 1.5,
+        title: d => `${d.name}, 2019: ${signed(d.estimate)} years (95% CI ${signed(d.lower_95)} to ${signed(d.upper_95)})`}),
+      Plot.dot(r24, {y: "name", x: "estimate", r: 6, fill: colours.red, stroke: eb.ink, symbol: "diamond",
+        title: d => `${d.name}, 2024: ${signed(d.estimate)} years (95% CI ${signed(d.lower_95)} to ${signed(d.upper_95)})\nSensitivity range ${signed(d.lo_s)} to ${signed(d.hi_s)}`})
+    ]
+  })
+}
+```
+
+```{=html}
+<div class="legend-row">
+  <span><i style="background:#FFFFFF;border:1.5px solid #111;border-radius:50%"></i>2019</span>
+  <span><i style="background:#E0002B;transform:rotate(45deg)"></i>2024</span>
+  <span><i style="background:#FFB8DA;height:8px;width:22px"></i>2024 sensitivity range</span>
+</div>
+```
+
+[Horiuchi decomposition of the difference between female and male death rates, by age and cause. 95% confidence intervals are narrower than the dots for most causes; hover for exact values. Both sexes use the same infant a0 formula so neither is favoured.]{.small .text-muted}
+
+- **Heart diseases** are the largest single contributor (1.05 years in 2024), followed by **cancers** (0.73 years, down from 0.92 in 2019).
+- **Injuries** together (accidental poisonings, other unintentional injuries, and suicide) contributed 0.91 years in 2024. Accidental poisonings rose from 0.30 to 0.40 years.
+- **Ill-defined causes** rose from 0.08 to 0.40 years. When those deaths are reassigned in the sensitivity analysis, 0.18 to 0.32 years of that moves to injuries, poisonings, and suicide, and the accidental poisoning contribution rises to between 0.48 and 0.55 years.
+- **Dementia and Alzheimer's disease** is the only group that narrows the gap (−0.08 years): almost all of this comes from ages 90 and over, where female death rates from dementia are higher than male rates.
+
+## At which ages
+
+```{ojs}
+//| echo: false
+viewof yearG = Inputs.radio(["2019", "2024"], {value: "2024", label: "Year"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const grp = c => c === "Heart diseases" ? "Heart diseases"
+    : c === "Cancers" ? "Cancers"
+    : ["Accidental poisoning", "Other unintentional injuries", "Suicide"].includes(c) ? "Injuries, poisonings, and suicide"
+    : c === "Ill-defined causes" ? "Ill-defined causes" : "All other causes"
+  const groups = ["Heart diseases", "Cancers", "Injuries, poisonings, and suicide", "Ill-defined causes", "All other causes"]
+  const fills  = [colours.red, eb.cobalt, eb.sunflower, colours.pink, eb.context]
+  const rows = d3.rollups(ac.filter(d => d.sex === gapSex && d.comparison === `Sex gap ${yearG}`),
+      v => d3.sum(v, d => d.contribution), d => d.age_group, d => grp(d.cause_group))
+    .flatMap(([age_group, g]) => g.map(([group, value]) => ({age_group, group, value})))
+  return ebPlot(Plot, {
+    width: Math.min(width, 800), height: 400, marginLeft: 52, marginBottom: width < 640 ? 62 : 44,
+    x: {domain: ageOrder, label: "Age group (years)", labelOffset: width < 640 ? 56 : 38, tickFormat: ageShort, tickRotate: width < 640 ? -45 : 0},
+    y: {label: "Years of the female advantage", grid: true, domain: [-0.05, 0.5]},
+    color: {domain: groups, range: fills, legend: true},
+    marks: [
+      Plot.barY(rows, {x: "age_group", y: "value", fill: "group", stroke: eb.ink, strokeWidth: 0.8, inset: 1, order: groups,
+        title: d => `Ages ${d.age_group.replace(" years", "")}, ${d.group}: ${signed(d.value, 3)} years`}),
+      Plot.ruleY([0], {stroke: eb.ink})
+    ]
+  })
+}
+```
+
+[Contributions to the female advantage in life expectancy at birth, by age group and cause, from the Horiuchi decomposition. Hover over a segment for exact values.]{.small .text-muted}
+
+Most of the gap comes from ages 50 to 89, where higher male death rates from heart diseases and cancers add up. Injuries, poisonings, and suicide make up more than half of each age group's contribution at ages 15 to 49.
+
+## By province, 2024
+
+```{ojs}
+//| echo: false
+{
+  const pr = d3.rollups(lv.filter(d => d.year === 2024 && d.sex !== "Both sexes"),
+      v => ({f: v.find(d => d.sex === "Females").e0, m: v.find(d => d.sex === "Males").e0}), d => d.geo)
+    .map(([geo, v]) => ({geo, ...v, gap: v.f - v.m})).sort((a, b) => b.gap - a.gap)
+  return ebPlot(Plot, {
+    width: Math.min(width, 800), height: 60 + 32 * pr.length, marginLeft: width < 640 ? 150 : 190, marginRight: 50,
+    x: {label: "Life expectancy at birth, 2024 (years)", grid: true, domain: [76, 86]},
+    y: {domain: pr.map(d => d.geo), label: null, grid: false},
+    marks: [
+      Plot.link(pr, {y1: "geo", y2: "geo", x1: "m", x2: "f", stroke: d => d.geo === "Canada" ? eb.ink : colours.pink, strokeWidth: 6}),
+      Plot.dot(pr, {y: "geo", x: "m", r: 6, fill: eb.ink, stroke: eb.ink}),
+      Plot.dot(pr, {y: "geo", x: "f", r: 6, fill: colours.red, stroke: eb.ink}),
+      Plot.text(pr, {y: "geo", x: "f", text: d => d.gap.toFixed(2), dx: 12, textAnchor: "start", fontWeight: 700, fill: eb.ink}),
+      Plot.tip(pr, Plot.pointerY({y: "geo", x: "f", title: d => `${d.geo}\nFemales ${d.f.toFixed(2)}\nMales ${d.m.toFixed(2)}\nGap ${d.gap.toFixed(2)} years`}))
+    ]
+  })
+}
+```
+
+```{=html}
+<div class="legend-row">
+  <span><i style="background:#E0002B;border-radius:50%"></i>Females</span>
+  <span><i style="background:#111111;border-radius:50%"></i>Males</span>
+  <span>Number = gap in years</span>
+</div>
+```
+
+[Statistics Canada table 13-10-0837-01. Prince Edward Island and the territories are not in this table. 2024 data are preliminary.]{.small .text-muted}
+
+In 2024 the gap ranged from 3.49 years in Quebec to 4.92 years in Manitoba. Cause-of-death data by age are not published by province, so the provincial gaps cannot be split by cause here.

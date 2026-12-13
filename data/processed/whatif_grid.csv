@@ -1,0 +1,463 @@
+"sex","cause_group","reduction","e0","gain"
+"Both sexes","Accidental poisoning",0,82.2314947531909,0
+"Both sexes","Accidental poisoning",0.1,82.2783912473898,0.0468964941988901
+"Both sexes","Accidental poisoning",0.2,82.3253348310114,0.0938400778205306
+"Both sexes","Accidental poisoning",0.3,82.3723255561144,0.140830802923531
+"Both sexes","Accidental poisoning",0.4,82.419363474818,0.187868721627169
+"Both sexes","Accidental poisoning",0.5,82.4664486393024,0.234953886111484
+"Both sexes","Accidental poisoning",0.6,82.5135811018081,0.282086348617256
+"Both sexes","Accidental poisoning",0.7,82.560760914637,0.329266161446085
+"Both sexes","Accidental poisoning",0.8,82.6079881301515,0.376493376960568
+"Both sexes","Accidental poisoning",0.9,82.6552628007751,0.423768047584204
+"Both sexes","Accidental poisoning",1,82.7025849789925,0.471090225801632
+"Both sexes","All other causes",0,82.2314947531909,0
+"Both sexes","All other causes",0.1,82.4678261663817,0.236331413190783
+"Both sexes","All other causes",0.2,82.708574155092,0.477079401901094
+"Both sexes","All other causes",0.3,82.9539410770524,0.722446323861547
+"Both sexes","All other causes",0.4,83.2041434249382,0.972648671747336
+"Both sexes","All other causes",0.5,83.459413118304,1.22791836511307
+"Both sexes","All other causes",0.6,83.7199989407446,1.48850418755372
+"Both sexes","All other causes",0.7,83.9861681417164,1.75467338852556
+"Both sexes","All other causes",0.8,84.2582082254816,2.02671347229072
+"Both sexes","All other causes",0.9,84.5364289532142,2.30493420002333
+"Both sexes","All other causes",1,84.8211645885312,2.58966983534036
+"Both sexes","Cancers",0,82.2314947531909,0
+"Both sexes","Cancers",0.1,82.5216746760687,0.290179922877826
+"Both sexes","Cancers",0.2,82.8182084039919,0.58671365080103
+"Both sexes","Cancers",0.3,83.1213288083174,0.889834055126499
+"Both sexes","Cancers",0.4,83.4312805265196,1.19978577332873
+"Both sexes","Cancers",0.5,83.7483207205196,1.51682596732876
+"Both sexes","Cancers",0.6,84.0727198946129,1.84122514142203
+"Both sexes","Cancers",0.7,84.4047627785415,2.17326802535062
+"Both sexes","Cancers",0.8,84.7447492818513,2.51325452866045
+"Both sexes","Cancers",0.9,85.092995526348,2.86150077315706
+"Both sexes","Cancers",1,85.449834964219,3.21834021102813
+"Both sexes","Cerebrovascular diseases",0,82.2314947531909,0
+"Both sexes","Cerebrovascular diseases",0.1,82.2729313115515,0.041436558360644
+"Both sexes","Cerebrovascular diseases",0.2,82.314646267972,0.0831515147811217
+"Both sexes","Cerebrovascular diseases",0.3,82.356643678694,0.125148925503098
+"Both sexes","Cerebrovascular diseases",0.4,82.3989276853035,0.167432932112618
+"Both sexes","Cerebrovascular diseases",0.5,82.4415025170205,0.210007763829637
+"Both sexes","Cerebrovascular diseases",0.6,82.4843724930624,0.252877739871536
+"Both sexes","Cerebrovascular diseases",0.7,82.5275420250852,0.296047271894267
+"Both sexes","Cerebrovascular diseases",0.8,82.571015619704,0.33952086651307
+"Both sexes","Cerebrovascular diseases",0.9,82.6147978810976,0.383303127906672
+"Both sexes","Cerebrovascular diseases",1,82.6588935136986,0.4273987605077
+"Both sexes","Chronic lower respiratory diseases",0,82.2314947531909,0
+"Both sexes","Chronic lower respiratory diseases",0.1,82.2714182052907,0.0399234520998135
+"Both sexes","Chronic lower respiratory diseases",0.2,82.311522133675,0.080027380484168
+"Both sexes","Chronic lower respiratory diseases",0.3,82.3518079958793,0.120313242688411
+"Both sexes","Chronic lower respiratory diseases",0.4,82.3922772662389,0.160782513048034
+"Both sexes","Chronic lower respiratory diseases",0.5,82.4329314361385,0.201436682947659
+"Both sexes","Chronic lower respiratory diseases",0.6,82.4737720142647,0.242277261073824
+"Both sexes","Chronic lower respiratory diseases",0.7,82.5148005268638,0.283305773672907
+"Both sexes","Chronic lower respiratory diseases",0.8,82.5560185180043,0.324523764813364
+"Both sexes","Chronic lower respiratory diseases",0.9,82.5974275498437,0.365932796652814
+"Both sexes","Chronic lower respiratory diseases",1,82.6390292029009,0.407534449710042
+"Both sexes","COVID-19",0,82.2314947531909,0
+"Both sexes","COVID-19",0.1,82.2459663411778,0.014471587986904
+"Both sexes","COVID-19",0.2,82.2604856271652,0.0289908739742799
+"Both sexes","COVID-19",0.3,82.275052938554,0.0435581853631248
+"Both sexes","COVID-19",0.4,82.289668605914,0.0581738527230868
+"Both sexes","COVID-19",0.5,82.3043329630218,0.0728382098309339
+"Both sexes","COVID-19",0.6,82.319046346901,0.0875515937100886
+"Both sexes","COVID-19",0.7,82.3338090978615,0.102314344670631
+"Both sexes","COVID-19",0.8,82.3486215595406,0.117126806349688
+"Both sexes","COVID-19",0.9,82.3634840789434,0.131989325752485
+"Both sexes","COVID-19",1,82.3783970064852,0.146902253294286
+"Both sexes","Dementia and Alzheimer's disease",0,82.2314947531909,0
+"Both sexes","Dementia and Alzheimer's disease",0.1,82.3208067593005,0.0893120061096369
+"Both sexes","Dementia and Alzheimer's disease",0.2,82.413318355935,0.181823602744132
+"Both sexes","Dementia and Alzheimer's disease",0.3,82.509249300138,0.277754546947151
+"Both sexes","Dementia and Alzheimer's disease",0.4,82.6088405300136,0.377345776822722
+"Both sexes","Dementia and Alzheimer's disease",0.5,82.712356788539,0.48086203534811
+"Both sexes","Dementia and Alzheimer's disease",0.6,82.8200896474805,0.588594894289642
+"Both sexes","Dementia and Alzheimer's disease",0.7,82.9323610044515,0.700866251260607
+"Both sexes","Dementia and Alzheimer's disease",0.8,83.0495271417989,0.818032388607975
+"Both sexes","Dementia and Alzheimer's disease",0.9,83.1719834555255,0.940488702334662
+"Both sexes","Dementia and Alzheimer's disease",1,83.3001699869461,1.06867523375524
+"Both sexes","Diabetes",0,82.2314947531909,0
+"Both sexes","Diabetes",0.1,82.2544057391126,0.0229109859216692
+"Both sexes","Diabetes",0.2,82.27736440702,0.0458696538290724
+"Both sexes","Diabetes",0.3,82.3003709571978,0.0688762040069406
+"Both sexes","Diabetes",0.4,82.3234255911686,0.0919308379777561
+"Both sexes","Diabetes",0.5,82.3465285117026,0.115033758511686
+"Both sexes","Diabetes",0.6,82.3696799228273,0.138185169636387
+"Both sexes","Diabetes",0.7,82.392880029838,0.161385276647167
+"Both sexes","Diabetes",0.8,82.416129039308,0.184634286117074
+"Both sexes","Diabetes",0.9,82.4394271590981,0.207932405907243
+"Both sexes","Diabetes",1,82.462774598368,0.231279845177113
+"Both sexes","Heart diseases",0,82.2314947531909,0
+"Both sexes","Heart diseases",0.1,82.4118066225669,0.180311869375984
+"Both sexes","Heart diseases",0.2,82.5972233628564,0.36572860966551
+"Both sexes","Heart diseases",0.3,82.7880797217211,0.556584968530174
+"Both sexes","Heart diseases",0.4,82.9847431039121,0.753248350721179
+"Both sexes","Heart diseases",0.5,83.1876177138002,0.956122960609321
+"Both sexes","Heart diseases",0.6,83.3971493463658,1.16565459317495
+"Both sexes","Heart diseases",0.7,83.6138309482874,1.38233619509653
+"Both sexes","Heart diseases",0.8,83.8382090975635,1.60671434437259
+"Both sexes","Heart diseases",0.9,84.0708915837293,1.83939683053839
+"Both sexes","Heart diseases",1,84.312556313171,2.08106155998013
+"Both sexes","Ill-defined causes",0,82.2314947531909,0
+"Both sexes","Ill-defined causes",0.1,82.299012391368,0.0675176381771081
+"Both sexes","Ill-defined causes",0.2,82.3666805527026,0.13518579951176
+"Both sexes","Ill-defined causes",0.3,82.4345000263932,0.203005273202265
+"Both sexes","Ill-defined causes",0.4,82.502471609147,0.270976855956079
+"Both sexes","Ill-defined causes",0.5,82.5705961052798,0.339101352088903
+"Both sexes","Ill-defined causes",0.6,82.6388743268159,0.407379573624979
+"Both sexes","Ill-defined causes",0.7,82.7073070935901,0.475812340399173
+"Both sexes","Ill-defined causes",0.8,82.7758952333517,0.544400480160789
+"Both sexes","Ill-defined causes",0.9,82.8446395818698,0.613144828678927
+"Both sexes","Ill-defined causes",1,82.9135409830406,0.682046229849675
+"Both sexes","Influenza, pneumonia, and other acute lower respiratory infections",0,82.2314947531909,0
+"Both sexes","Influenza, pneumonia, and other acute lower respiratory infections",0.1,82.2553161977984,0.0238214446074636
+"Both sexes","Influenza, pneumonia, and other acute lower respiratory infections",0.2,82.279244754532,0.0477500013411287
+"Both sexes","Influenza, pneumonia, and other acute lower respiratory infections",0.3,82.3032815500618,0.0717867968708958
+"Both sexes","Influenza, pneumonia, and other acute lower respiratory infections",0.4,82.3274277279207,0.0959329747298199
+"Both sexes","Influenza, pneumonia, and other acute lower respiratory infections",0.5,82.3516844488248,0.120189695633897
+"Both sexes","Influenza, pneumonia, and other acute lower respiratory infections",0.6,82.3760528909995,0.144558137808573
+"Both sexes","Influenza, pneumonia, and other acute lower respiratory infections",0.7,82.4005342505137,0.1690394973228
+"Both sexes","Influenza, pneumonia, and other acute lower respiratory infections",0.8,82.4251297416221,0.193634988431171
+"Both sexes","Influenza, pneumonia, and other acute lower respiratory infections",0.9,82.4498405971144,0.21834584392353
+"Both sexes","Influenza, pneumonia, and other acute lower respiratory infections",1,82.4746680686739,0.243173315482977
+"Both sexes","Other circulatory diseases",0,82.2314947531909,0
+"Both sexes","Other circulatory diseases",0.1,82.2468245207452,0.0153297675543342
+"Both sexes","Other circulatory diseases",0.2,82.2621932995206,0.0306985463297593
+"Both sexes","Other circulatory diseases",0.3,82.2776013089084,0.0461065557175147
+"Both sexes","Other circulatory diseases",0.4,82.2930487700854,0.0615540168945614
+"Both sexes","Other circulatory diseases",0.5,82.3085359060331,0.0770411528421846
+"Both sexes","Other circulatory diseases",0.6,82.3240629415555,0.0925681883645666
+"Both sexes","Other circulatory diseases",0.7,82.3396301032988,0.108135350107943
+"Both sexes","Other circulatory diseases",0.8,82.3552376197703,0.123742866579377
+"Both sexes","Other circulatory diseases",0.9,82.3708857213576,0.139390968166666
+"Both sexes","Other circulatory diseases",1,82.3865746403484,0.155079887157555
+"Both sexes","Other unintentional injuries",0,82.2314947531909,0
+"Both sexes","Other unintentional injuries",0.1,82.2822683163752,0.0507735631843502
+"Both sexes","Other unintentional injuries",0.2,82.3333242754938,0.101829522302864
+"Both sexes","Other unintentional injuries",0.3,82.3846669862876,0.153172233096669
+"Both sexes","Other unintentional injuries",0.4,82.4363009032465,0.204806150055632
+"Both sexes","Other unintentional injuries",0.5,82.4882305824596,0.256735829268749
+"Both sexes","Other unintentional injuries",0.6,82.5404606845648,0.308965931373933
+"Both sexes","Other unintentional injuries",0.7,82.5929959778026,0.361501224611729
+"Both sexes","Other unintentional injuries",0.8,82.6458413411772,0.414346587986273
+"Both sexes","Other unintentional injuries",0.9,82.6990017677303,0.467507014539436
+"Both sexes","Other unintentional injuries",1,82.7524823679317,0.520987614740847
+"Both sexes","Suicide",0,82.2314947531909,0
+"Both sexes","Suicide",0.1,82.2570286020733,0.0255338488824322
+"Both sexes","Suicide",0.2,82.2825762499048,0.0510814967138913
+"Both sexes","Suicide",0.3,82.3081377052668,0.0766429520758862
+"Both sexes","Suicide",0.4,82.3337129767466,0.102218223555695
+"Both sexes","Suicide",0.5,82.3593020729373,0.12780731974641
+"Both sexes","Suicide",0.6,82.3849050024377,0.153410249246789
+"Both sexes","Suicide",0.7,82.4105217738524,0.179027020661508
+"Both sexes","Suicide",0.8,82.4361523957918,0.204657642600935
+"Both sexes","Suicide",0.9,82.4617968768721,0.230302123681255
+"Both sexes","Suicide",1,82.4874552257154,0.255960472524464
+"Males","Accidental poisoning",0,80.1033514754513,0
+"Males","Accidental poisoning",0.1,80.1663253725414,0.0629738970900888
+"Males","Accidental poisoning",0.2,80.229389698589,0.126038223137655
+"Males","Accidental poisoning",0.3,80.292544597193,0.189193121741681
+"Males","Accidental poisoning",0.4,80.3557902121932,0.252438736741823
+"Males","Accidental poisoning",0.5,80.4191266876701,0.31577521221881
+"Males","Accidental poisoning",0.6,80.4825541679463,0.379202692494985
+"Males","Accidental poisoning",0.7,80.546072797586,0.442721322134659
+"Males","Accidental poisoning",0.8,80.6096827213958,0.50633124594448
+"Males","Accidental poisoning",0.9,80.6733840844253,0.570032608973989
+"Males","Accidental poisoning",1,80.7371770319672,0.633825556515859
+"Males","All other causes",0,80.1033514754513,0
+"Males","All other causes",0.1,80.342239292289,0.238887816837703
+"Males","All other causes",0.2,80.5855881029189,0.482236627467543
+"Males","All other causes",0.3,80.8336083143032,0.730256838851844
+"Males","All other causes",0.4,81.0865258528244,0.983174377373032
+"Males","All other causes",0.5,81.3445836786553,1.24123220320398
+"Males","All other causes",0.6,81.6080434826543,1.504692007203
+"Males","All other causes",0.7,81.877187592031,1.77383611657967
+"Males","All other causes",0.8,82.1523211154351,2.04896963998374
+"Males","All other causes",0.9,82.4337743633769,2.33042288792556
+"Males","All other causes",1,82.7219055861783,2.61855411072692
+"Males","Cancers",0,80.1033514754513,0
+"Males","Cancers",0.1,80.3865866418997,0.283235166448407
+"Males","Cancers",0.2,80.6769273389036,0.573575863452277
+"Males","Cancers",0.3,80.9746888954319,0.871337419980605
+"Males","Cancers",0.4,81.2802066593324,1.17685518388105
+"Males","Cancers",0.5,81.5938376526517,1.4904861772004
+"Males","Cancers",0.6,81.9159623957132,1.81261092026186
+"Males","Cancers",0.7,82.2469869204502,2.14363544499882
+"Males","Cancers",0.8,82.5873449963935,2.48399352094215
+"Males","Cancers",0.9,82.9375005960799,2.83414912062854
+"Males","Cancers",1,83.2979506305745,3.19459915512319
+"Males","Cerebrovascular diseases",0,80.1033514754513,0
+"Males","Cerebrovascular diseases",0.1,80.140289847451,0.0369383719996961
+"Males","Cerebrovascular diseases",0.2,80.1774344702956,0.0740829948442894
+"Males","Cerebrovascular diseases",0.3,80.2147879389008,0.111436463449422
+"Males","Cerebrovascular diseases",0.4,80.2523528965751,0.149001421123742
+"Males","Cerebrovascular diseases",0.5,80.2901320361805,0.186780560729133
+"Males","Cerebrovascular diseases",0.6,80.3281281013259,0.224776625874597
+"Males","Cerebrovascular diseases",0.7,80.3663438875958,0.26299241214447
+"Males","Cerebrovascular diseases",0.8,80.4047822438149,0.301430768363517
+"Males","Cerebrovascular diseases",0.9,80.4434460733498,0.340094597898442
+"Males","Cerebrovascular diseases",1,80.48233833545,0.378986859998648
+"Males","Chronic lower respiratory diseases",0,80.1033514754513,0
+"Males","Chronic lower respiratory diseases",0.1,80.1396596589053,0.0363081834539543
+"Males","Chronic lower respiratory diseases",0.2,80.1761319895092,0.0727805140578965
+"Males","Chronic lower respiratory diseases",0.3,80.2127698598818,0.109418384430427
+"Males","Chronic lower respiratory diseases",0.4,80.2495746799543,0.146223204502917
+"Males","Chronic lower respiratory diseases",0.5,80.2865478772503,0.18319640179898
+"Males","Chronic lower respiratory diseases",0.6,80.3236908971703,0.220339421718919
+"Males","Chronic lower respiratory diseases",0.7,80.3610052032815,0.257653727830188
+"Males","Chronic lower respiratory diseases",0.8,80.3984922776147,0.295140802163374
+"Males","Chronic lower respiratory diseases",0.9,80.4361536209655,0.332802145514208
+"Males","Chronic lower respiratory diseases",1,80.4739907532027,0.370639277751408
+"Males","COVID-19",0,80.1033514754513,0
+"Males","COVID-19",0.1,80.1181147183726,0.0147632429212479
+"Males","COVID-19",0.2,80.1329352131345,0.0295837376831258
+"Males","COVID-19",0.3,80.1478134360561,0.0444619606047922
+"Males","COVID-19",0.4,80.1627498691031,0.0593983936517617
+"Males","COVID-19",0.5,80.1777449999719,0.0743935245205876
+"Males","COVID-19",0.6,80.1927993221768,0.0894478467254771
+"Males","COVID-19",0.7,80.2079133351375,0.104561859686171
+"Males","COVID-19",0.8,80.2230875442691,0.11973606881773
+"Males","COVID-19",0.9,80.2383224610729,0.134970985621536
+"Males","COVID-19",1,80.2536186032297,0.150267127778378
+"Males","Dementia and Alzheimer's disease",0,80.1033514754513,0
+"Males","Dementia and Alzheimer's disease",0.1,80.1645102145983,0.061158739146947
+"Males","Dementia and Alzheimer's disease",0.2,80.2272324798497,0.12388100439837
+"Males","Dementia and Alzheimer's disease",0.3,80.2915977559164,0.188246280465108
+"Males","Dementia and Alzheimer's disease",0.4,80.3576912425438,0.254339767092461
+"Males","Dementia and Alzheimer's disease",0.5,80.4256043809187,0.32225290546738
+"Males","Dementia and Alzheimer's disease",0.6,80.4954354394104,0.392083963959095
+"Males","Dementia and Alzheimer's disease",0.7,80.5672901665978,0.46393869114651
+"Males","Dementia and Alzheimer's disease",0.8,80.641282520778,0.537931045326644
+"Males","Dementia and Alzheimer's disease",0.9,80.7175354866155,0.614184011164156
+"Males","Dementia and Alzheimer's disease",1,80.7961819913251,0.692830515873808
+"Males","Diabetes",0,80.1033514754513,0
+"Males","Diabetes",0.1,80.1285918644089,0.0252403889575845
+"Males","Diabetes",0.2,80.1538883767145,0.0505369012631292
+"Males","Diabetes",0.3,80.1792412641398,0.0758897886884995
+"Males","Diabetes",0.4,80.204650780148,0.10129930469671
+"Males","Diabetes",0.5,80.2301171799081,0.126765704456815
+"Males","Diabetes",0.6,80.2556407203102,0.152289244858835
+"Males","Diabetes",0.7,80.2812216599801,0.1778701845288
+"Males","Diabetes",0.8,80.3068602592955,0.203508783844185
+"Males","Diabetes",0.9,80.3325567804004,0.229205304949076
+"Males","Diabetes",1,80.3583114872215,0.254960011770166
+"Males","Heart diseases",0,80.1033514754513,0
+"Males","Heart diseases",0.1,80.2984759586204,0.195124483169081
+"Males","Heart diseases",0.2,80.4988747802205,0.395523304769213
+"Males","Heart diseases",0.3,80.7048907614385,0.601539285987172
+"Males","Heart diseases",0.4,80.9169012631497,0.813549787698349
+"Males","Heart diseases",0.5,81.1353227700613,1.03197129460996
+"Males","Heart diseases",0.6,81.3606162285762,1.25726475312483
+"Males","Heart diseases",0.7,81.5932932871563,1.48994181170497
+"Males","Heart diseases",0.8,81.8339236225082,1.7305721470569
+"Males","Heart diseases",0.9,82.0831435787468,1.97979210329545
+"Males","Heart diseases",1,82.3416664026827,2.23831492723139
+"Males","Ill-defined causes",0,80.1033514754513,0
+"Males","Ill-defined causes",0.1,80.1836865740458,0.0803350985944746
+"Males","Ill-defined causes",0.2,80.2642083882517,0.160856912800384
+"Males","Ill-defined causes",0.3,80.3449177004152,0.241566224963833
+"Males","Ill-defined causes",0.4,80.4258152984874,0.322463823036074
+"Males","Ill-defined causes",0.5,80.5069019760839,0.403550500632605
+"Males","Ill-defined causes",0.6,80.5881785325449,0.484827057093582
+"Males","Ill-defined causes",0.7,80.6696457729956,0.566294297544232
+"Males","Ill-defined causes",0.8,80.7513045084083,0.647953032956949
+"Males","Ill-defined causes",0.9,80.833155555665,0.729804080213697
+"Males","Ill-defined causes",1,80.9151997376207,0.81184826216932
+"Males","Influenza, pneumonia, and other acute lower respiratory infections",0,80.1033514754513,0
+"Males","Influenza, pneumonia, and other acute lower respiratory infections",0.1,80.125651732396,0.0223002569447033
+"Males","Influenza, pneumonia, and other acute lower respiratory infections",0.2,80.148046782548,0.0446953070966885
+"Males","Influenza, pneumonia, and other acute lower respiratory infections",0.3,80.1705376449714,0.0671861695200278
+"Males","Influenza, pneumonia, and other acute lower respiratory infections",0.4,80.193125354657,0.0897738792056231
+"Males","Influenza, pneumonia, and other acute lower respiratory infections",0.5,80.2158109628385,0.112459487387198
+"Males","Influenza, pneumonia, and other acute lower respiratory infections",0.6,80.2385955373168,0.135244061865464
+"Males","Influenza, pneumonia, and other acute lower respiratory infections",0.7,80.261480162791,0.158128687339612
+"Males","Influenza, pneumonia, and other acute lower respiratory infections",0.8,80.2844659411984,0.181114465747072
+"Males","Influenza, pneumonia, and other acute lower respiratory infections",0.9,80.3075539920629,0.204202516611559
+"Males","Influenza, pneumonia, and other acute lower respiratory infections",1,80.3307454528506,0.227393977399288
+"Males","Other circulatory diseases",0,80.1033514754513,0
+"Males","Other circulatory diseases",0.1,80.1181239219041,0.014772446452767
+"Males","Other circulatory diseases",0.2,80.13292460138,0.0295731259286214
+"Males","Other circulatory diseases",0.3,80.1477536330188,0.0444021575675038
+"Males","Other circulatory diseases",0.4,80.1626111367166,0.0592596612652301
+"Males","Other circulatory diseases",0.5,80.177497233131,0.0741457576796591
+"Males","Other circulatory diseases",0.6,80.1924120436883,0.0890605682369454
+"Males","Other circulatory diseases",0.7,80.2073556905893,0.104004215137962
+"Males","Other circulatory diseases",0.8,80.2223282968158,0.11897682136447
+"Males","Other circulatory diseases",0.9,80.237329986137,0.133978510685722
+"Males","Other circulatory diseases",1,80.2523608831163,0.149009407664977
+"Males","Other unintentional injuries",0,80.1033514754513,0
+"Males","Other unintentional injuries",0.1,80.1595791389653,0.0562276635139227
+"Males","Other unintentional injuries",0.2,80.2160633296818,0.112711854230497
+"Males","Other unintentional injuries",0.3,80.2728076089639,0.169456133512568
+"Males","Other unintentional injuries",0.4,80.3298156155633,0.226464140112014
+"Males","Other unintentional injuries",0.5,80.3870910677895,0.283739592338193
+"Males","Other unintentional injuries",0.6,80.4446377657515,0.341286290300189
+"Males","Other unintentional injuries",0.7,80.5024595936768,0.399108118225499
+"Males","Other unintentional injuries",0.8,80.5605605223098,0.457209046858495
+"Males","Other unintentional injuries",0.9,80.618944611393,0.5155931359417
+"Males","Other unintentional injuries",1,80.6776160122344,0.574264536783105
+"Males","Suicide",0,80.1033514754513,0
+"Males","Suicide",0.1,80.1380283955625,0.0346769201111954
+"Males","Suicide",0.2,80.172732935524,0.0693814600726625
+"Males","Suicide",0.3,80.207465120991,0.104113645539627
+"Males","Suicide",0.4,80.2422249776445,0.138873502193135
+"Males","Suicide",0.5,80.2770125311917,0.17366105574034
+"Males","Suicide",0.6,80.3118278073658,0.208476331914497
+"Males","Suicide",0.7,80.346670831926,0.243319356474686
+"Males","Suicide",0.8,80.3815416306577,0.278190155206389
+"Males","Suicide",0.9,80.4164402293723,0.313088753920994
+"Males","Suicide",1,80.4513666539074,0.34801517845608
+"Females","Accidental poisoning",0,84.3613462593116,0
+"Females","Accidental poisoning",0.1,84.3896257351692,0.0282794758575591
+"Females","Accidental poisoning",0.2,84.4179210312532,0.0565747719416265
+"Females","Accidental poisoning",0.3,84.4462321572648,0.0848858979532139
+"Females","Accidental poisoning",0.4,84.4745591229112,0.113212863599585
+"Females","Accidental poisoning",0.5,84.5029019379058,0.141555678594159
+"Females","Accidental poisoning",0.6,84.5312606119683,0.169914352656704
+"Females","Accidental poisoning",0.7,84.5596351548249,0.198288895513315
+"Females","Accidental poisoning",0.8,84.5880255762078,0.226679316896167
+"Females","Accidental poisoning",0.9,84.6164318858556,0.255085626543988
+"Females","Accidental poisoning",1,84.6448540935132,0.283507834201558
+"Females","All other causes",0,84.3613462593116,0
+"Females","All other causes",0.1,84.5893478810978,0.228001621786163
+"Females","All other causes",0.2,84.8216009190971,0.460254659785505
+"Females","All other causes",0.3,85.058297285499,0.696951026187364
+"Females","All other causes",0.4,85.2996418754544,0.938295616142796
+"Females","All other causes",0.5,85.5458537079419,1.18450744863027
+"Females","All other causes",0.6,85.797167189598,1.43582093028638
+"Females","All other causes",0.7,86.0538335172705,1.69248725795894
+"Females","All other causes",0.8,86.3161222374013,1.95477597808974
+"Females","All other causes",0.9,86.5843229831012,2.22297672378957
+"Females","All other causes",1,86.8587474130105,2.49740115369889
+"Females","Cancers",0,84.3613462593116,0
+"Females","Cancers",0.1,84.6528283053736,0.291482046061958
+"Females","Cancers",0.2,84.9498976708238,0.588551411512171
+"Females","Cancers",0.3,85.2527293520493,0.891383092737698
+"Females","Cancers",0.4,85.5615058020229,1.20015954271133
+"Females","Cancers",0.5,85.87641733247,1.51507107315845
+"Females","Cancers",0.6,86.1976625423654,1.8363162830538
+"Females","Cancers",0.7,86.525448774793,2.16410251548142
+"Females","Cancers",0.8,86.8599926043855,2.49864634507387
+"Females","Cancers",0.9,87.2015203577571,2.84017409844546
+"Females","Cancers",1,87.5502686695682,3.18892241025655
+"Females","Cerebrovascular diseases",0,84.3613462593116,0
+"Females","Cerebrovascular diseases",0.1,84.4064622277076,0.0451159683960327
+"Females","Cerebrovascular diseases",0.2,84.4519205265166,0.090574267204957
+"Females","Cerebrovascular diseases",0.3,84.4977265588739,0.136380299562333
+"Females","Cerebrovascular diseases",0.4,84.5438858490454,0.182539589733835
+"Females","Cerebrovascular diseases",0.5,84.5904040458754,0.229057786563814
+"Females","Cerebrovascular diseases",0.6,84.6372869263539,0.275940667042335
+"Females","Cerebrovascular diseases",0.7,84.6845403993077,0.323194139996104
+"Females","Cerebrovascular diseases",0.8,84.7321705092191,0.370824249907542
+"Females","Cerebrovascular diseases",0.9,84.7801834401794,0.418837180867826
+"Females","Cerebrovascular diseases",1,84.8285855199806,0.467239260669047
+"Females","Chronic lower respiratory diseases",0,84.3613462593116,0
+"Females","Chronic lower respiratory diseases",0.1,84.4042817085749,0.0429354492632541
+"Females","Chronic lower respiratory diseases",0.2,84.4474096676419,0.086063408330304
+"Females","Chronic lower respiratory diseases",0.3,84.4907316366026,0.129385377290973
+"Females","Chronic lower respiratory diseases",0.4,84.5342491320183,0.172902872706743
+"Females","Chronic lower respiratory diseases",0.5,84.5779636871532,0.216617427841626
+"Females","Chronic lower respiratory diseases",0.6,84.621876852209,0.260530592897396
+"Females","Chronic lower respiratory diseases",0.7,84.665990194564,0.304643935252443
+"Females","Chronic lower respiratory diseases",0.8,84.7103052990167,0.348959039705051
+"Females","Chronic lower respiratory diseases",0.9,84.7548237680321,0.393477508720466
+"Females","Chronic lower respiratory diseases",1,84.799547221994,0.43820096268243
+"Females","COVID-19",0,84.3613462593116,0
+"Females","COVID-19",0.1,84.3750099502242,0.0136636909125798
+"Females","COVID-19",0.2,84.3887133230526,0.027367063740968
+"Females","COVID-19",0.3,84.4024566169118,0.041110357600175
+"Females","COVID-19",0.4,84.4162400729328,0.0548938136211916
+"Females","COVID-19",0.5,84.4300639342839,0.0687176749723193
+"Females","COVID-19",0.6,84.4439284461926,0.0825821868809697
+"Females","COVID-19",0.7,84.4578338559674,0.0964875966557912
+"Females","COVID-19",0.8,84.4717804130202,0.110434153708582
+"Females","COVID-19",0.9,84.4857683688887,0.124422109577068
+"Females","COVID-19",1,84.4997979772593,0.138451717947717
+"Females","Dementia and Alzheimer's disease",0,84.3613462593116,0
+"Females","Dementia and Alzheimer's disease",0.1,84.4780066330392,0.116660373727584
+"Females","Dementia and Alzheimer's disease",0.2,84.5996072066062,0.238260947294549
+"Females","Dementia and Alzheimer's disease",0.3,84.7265394612801,0.365193201968495
+"Females","Dementia and Alzheimer's disease",0.4,84.8592383185454,0.497892059233834
+"Females","Dementia and Alzheimer's disease",0.5,84.9981883525843,0.636842093272648
+"Females","Dementia and Alzheimer's disease",0.6,85.1439311005951,0.782584841283537
+"Females","Dementia and Alzheimer's disease",0.7,85.2970737041628,0.93572744485121
+"Females","Dementia and Alzheimer's disease",0.8,85.458299173284,1.09695291397244
+"Females","Dementia and Alzheimer's disease",0.9,85.6283786400228,1.26703238071123
+"Females","Dementia and Alzheimer's disease",1,85.8081860667861,1.44683980747446
+"Females","Diabetes",0,84.3613462593116,0
+"Females","Diabetes",0.1,84.3809965991453,0.0196503398336603
+"Females","Diabetes",0.2,84.400685931728,0.039339672416375
+"Females","Diabetes",0.3,84.4204144151284,0.0590681558168455
+"Females","Diabetes",0.4,84.4401822083445,0.0788359490328503
+"Females","Diabetes",0.5,84.45998947131,0.0986432119984215
+"Females","Diabetes",0.6,84.4798363649021,0.118490105590539
+"Females","Diabetes",0.7,84.4997230509482,0.138376791636631
+"Females","Diabetes",0.8,84.5196496922331,0.158303432921471
+"Females","Diabetes",0.9,84.5396164525061,0.178270193194493
+"Females","Diabetes",1,84.5596234964888,0.19827723717718
+"Females","Heart diseases",0,84.3613462593116,0
+"Females","Heart diseases",0.1,84.5189327685499,0.157586509238286
+"Females","Heart diseases",0.2,84.6813425363318,0.319996277020152
+"Females","Heart diseases",0.3,84.8488965162825,0.487550256970891
+"Females","Heart diseases",0.4,85.0219463767452,0.660600117433589
+"Females","Heart diseases",0.5,85.2008782923469,0.839532033035312
+"Females","Heart diseases",0.6,85.3861173119841,1.02477105267251
+"Females","Heart diseases",0.7,85.5781324081334,1.21678614882184
+"Females","Heart diseases",0.8,85.7774423347976,1.41609607548595
+"Females","Heart diseases",0.9,85.9846224493279,1.62327619001626
+"Females","Heart diseases",1,86.2003126883888,1.83896642907717
+"Females","Ill-defined causes",0,84.3613462593116,0
+"Females","Ill-defined causes",0.1,84.4132430154607,0.0518967561491053
+"Females","Ill-defined causes",0.2,84.4652574559796,0.103911196667951
+"Females","Ill-defined causes",0.3,84.5173903693108,0.156044109999186
+"Females","Ill-defined causes",0.4,84.5696425527183,0.208296293406676
+"Females","Ill-defined causes",0.5,84.6220148124155,0.260668553103855
+"Females","Ill-defined causes",0.6,84.674507963696,0.313161704384385
+"Females","Ill-defined causes",0.7,84.7271228310667,0.365776571755092
+"Females","Ill-defined causes",0.8,84.7798602483831,0.418513989071457
+"Females","Ill-defined causes",0.9,84.8327210589869,0.471374799675303
+"Females","Ill-defined causes",1,84.8857061158464,0.524359856534844
+"Females","Influenza, pneumonia, and other acute lower respiratory infections",0,84.3613462593116,0
+"Females","Influenza, pneumonia, and other acute lower respiratory infections",0.1,84.3861227691432,0.0247765098315682
+"Females","Influenza, pneumonia, and other acute lower respiratory infections",0.2,84.4110156281895,0.0496693688779288
+"Females","Influenza, pneumonia, and other acute lower respiratory infections",0.3,84.4360260456633,0.0746797863517372
+"Females","Influenza, pneumonia, and other acute lower respiratory infections",0.4,84.4611552484146,0.0998089891029679
+"Females","Influenza, pneumonia, and other acute lower respiratory infections",0.5,84.4864044812552,0.125058221943561
+"Females","Influenza, pneumonia, and other acute lower respiratory infections",0.6,84.5117750072909,0.150428747979262
+"Females","Influenza, pneumonia, and other acute lower respiratory infections",0.7,84.5372681082609,0.175921848949258
+"Females","Influenza, pneumonia, and other acute lower respiratory infections",0.8,84.5628850848842,0.201538825572584
+"Females","Influenza, pneumonia, and other acute lower respiratory infections",0.9,84.5886272572148,0.227280997903236
+"Females","Influenza, pneumonia, and other acute lower respiratory infections",1,84.6144959650043,0.253149705692692
+"Females","Other circulatory diseases",0,84.3613462593116,0
+"Females","Other circulatory diseases",0.1,84.3767315380351,0.0153852787235138
+"Females","Other circulatory diseases",0.2,84.3921654667972,0.0308192074855782
+"Females","Other circulatory diseases",0.3,84.4076483633697,0.0463021040581424
+"Females","Other circulatory diseases",0.4,84.4231805484402,0.0618342891286119
+"Females","Other circulatory diseases",0.5,84.4387623456452,0.0774160863336277
+"Females","Other circulatory diseases",0.6,84.4543940816046,0.0930478222930446
+"Females","Other circulatory diseases",0.7,84.4700760859565,0.108729826644904
+"Females","Other circulatory diseases",0.8,84.4858086913921,0.12446243208052
+"Females","Other circulatory diseases",0.9,84.5015922336917,0.140245974380107
+"Females","Other circulatory diseases",1,84.5174270517607,0.156080792449075
+"Females","Other unintentional injuries",0,84.3613462593116,0
+"Females","Other unintentional injuries",0.1,84.4045155441829,0.0431692848712544
+"Females","Other unintentional injuries",0.2,84.4479836391733,0.0866373798616564
+"Females","Other unintentional injuries",0.3,84.4917554611478,0.130409201836159
+"Females","Other unintentional injuries",0.4,84.5358360409861,0.174489781674509
+"Females","Other unintentional injuries",0.5,84.5802305269282,0.218884267616588
+"Females","Other unintentional injuries",0.6,84.6249441880376,0.263597928725972
+"Females","Other unintentional injuries",0.7,84.6699824177891,0.308636158477483
+"Females","Other unintentional injuries",0.8,84.7153507377845,0.354004478472902
+"Females","Other unintentional injuries",0.9,84.7610548016027,0.39970854229108
+"Females","Other unintentional injuries",1,84.8071003987893,0.445754139477685
+"Females","Suicide",0,84.3613462593116,0
+"Females","Suicide",0.1,84.3762442496627,0.0148979903510877
+"Females","Suicide",0.2,84.3911464003649,0.029800141053272
+"Females","Suicide",0.3,84.406052712727,0.0447064534154151
+"Females","Suicide",0.4,84.4209631880583,0.0596169287467205
+"Females","Suicide",0.5,84.4358778276685,0.074531568356889
+"Females","Suicide",0.6,84.4507966328677,0.089450373556133
+"Females","Suicide",0.7,84.4657196049665,0.104373345654935
+"Females","Suicide",0.8,84.480646745276,0.119300485964402
+"Females","Suicide",0.9,84.4955780551075,0.134231795795912
+"Females","Suicide",1,84.5105135357731,0.149167276461469

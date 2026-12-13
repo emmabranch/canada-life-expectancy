@@ -1,0 +1,111 @@
+Canada, both sexes, all ages. Deaths in each top-level cause that makes up 'All other causes', sorted by absolute change 2019 to 2024.
+
+   cause                                                                                  
+1  Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified
+2  All other diseases (residual)                                                          
+3  Chronic liver disease and cirrhosis                                                    
+4  Other and unspecified infectious and parasitic diseases and their sequelae             
+5  Pneumonitis due to solids and liquids                                                  
+6  Other diseases of respiratory system                                                   
+7  Parkinson's disease                                                                    
+8  Nephritis, nephrotic syndrome and nephrosis                                            
+9  Certain other intestinal infections                                                    
+10 Complications of medical and surgical care                                             
+11 Sepsis                                                                                 
+12 In situ neoplasms, benign neoplasms and neoplasms of uncertain or unknown behaviour    
+13 Cholelithiasis and other disorders of gallbladder                                      
+14 Nutritional deficiencies                                                               
+15 Hyperplasia of prostate                                                                
+16 Peptic ulcer                                                                           
+17 Assault (homicide)                                                                     
+18 Hernia                                                                                 
+19 Viral hepatitis                                                                        
+20 Certain conditions originating in the perinatal period                                 
+21 Infections of kidney                                                                   
+22 Anaemias                                                                               
+23 Events of undetermined intent                                                          
+24 Meningitis                                                                             
+25 Tuberculosis                                                                           
+26 Other disorders of circulatory system                                                  
+27 Blank label (probably HIV disease, verify)                                             
+28 Inflammatory diseases of female pelvic organs                                          
+29 Pregnancy, childbirth and the puerperium                                               
+30 Diseases of appendix                                                                   
+31 Congenital malformations, deformations and chromosomal abnormalities                   
+32 Pneumoconioses and chemical effects                                                    
+33 Whooping cough                                                                         
+34 Salmonella infections                                                                  
+35 Arthropod-borne viral encephalitis                                                     
+36 Shigellosis and amoebiasis                                                             
+37 Scarlet fever and erysipelas                                                           
+38 Legal intervention                                                                     
+39 Meningococcal infection                                                                
+40 Syphilis                                                                               
+41 Malaria                                                                                
+42 Acute poliomyelitis                                                                    
+43 Measles                                                                                
+44 Operations of war and their sequelae                                                   
+   2019  2021  2022  2023  2024  change_2019_2024 pct_change
+1   4241  9253 11213 13600 12683 8442             199.1     
+2  22402 24471 26881 27028 27068 4666              20.8     
+3   3716  4677  4716  4386  4609  893              24.0     
+4    926  1003  1402  1692  1806  880              95.0     
+5   1573  1907  2153  2257  2318  745              47.4     
+6   3987  3882  4424  4627  4725  738              18.5     
+7   3157  3498  3682  3755  3886  729              23.1     
+8   3775  3974  4313  4118  4147  372               9.9     
+9    808   658   790   963  1029  221              27.4     
+10   168   227   297   313   384  216             128.6     
+11  2141  2036  2181  2366  2354  213               9.9     
+12  1770  1800  1841  2023  1935  165               9.3     
+13   489   631   577   701   641  152              31.1     
+14   217   274   337   284   330  113              52.1     
+15   123   175   207   189   224  101              82.1     
+16   490   578   585   580   585   95              19.4     
+17   546   497   499   354   454  -92             -16.8     
+18   446   469   514   532   533   87              19.5     
+19   311   272   216   257   228  -83             -26.7     
+20  1018   982  1017   941   940  -78              -7.7     
+21   169   206   214   253   244   75              44.4     
+22   547   646   664   677   609   62              11.3     
+23   331   411   387   382   383   52              15.7     
+24    78    59    95    94   112   34              43.6     
+25    71   111   123   101   103   32              45.1     
+26   403   441   432   423   430   27               6.7     
+27   105   137   137   126   128   23              21.9     
+28    20    42    36    30    35   15              75.0     
+29    33    30    40    43    46   13              39.4     
+30    47    57    65    69    58   11              23.4     
+31  1016   942  1077  1070  1026   10               1.0     
+32   110   129   108   118   102   -8              -7.3     
+33     2     0     0     0     8    6             300.0     
+34     6    11    12    17    11    5              83.3     
+35     1     2     2     1     4    3             300.0     
+36     0     1     0     2     2    2               Inf     
+37     0     0     1     1     2    2               Inf     
+38    14    12    16     9    12   -2             -14.3     
+39     9     7     6     3     8   -1             -11.1     
+40     3     6     4     8     2   -1             -33.3     
+41     0     0     1     0     1    1               Inf     
+42     0     0     0     0     0    0               NaN     
+43     1     0     0     0     1    0               0.0     
+44     0     1     0     0     0    0               NaN     
+
+Sum of these causes by year (should match 'All other causes'):
+ 2019  2021  2022  2023  2024 
+55270 64515 71265 74393 74206 
+
+Ill-defined causes and events of undetermined intent, with subcauses:
+
+  cause                                                                                  
+1 Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified
+2 Events of undetermined intent                                                          
+3 Poisoning by and exposure to chemicals and noxious substances, undetermined intent     
+4 Discharge of firearms, undetermined intent                                             
+5 Other and unspecified events of undetermined intent and their sequelae                 
+  2019 2021 2022  2023  2024 
+1 4241 9253 11213 13600 12683
+2  331  411   387   382   383
+3  157  196   200   183   186
+4   13   12     8     6     9
+5  161  203   179   193   188
