@@ -95,7 +95,7 @@
     "href": "methods.html#reproducing-the-analysis",
     "title": "Methods",
     "section": "Reproducing the analysis",
-    "text": "Reproducing the analysis\nAll code is on GitHub. From the project folder, in Terminal:\nRscript R/01_download.R                # download StatCan tables\nRscript R/02_describe_tables.R         # table dimensions\nRscript R/03_cause_groups.R            # 14 cause groups\nRscript R/04_check_other_causes.R      # contents of \"All other\"\nRscript R/05_arriaga.R                 # Arriaga by age\nRscript R/06_horiuchi.R                # Horiuchi by age and cause\nRscript R/07_illdefined_sensitivity.R  # sensitivity analysis\nRscript R/08_confidence_intervals.R    # Monte Carlo CIs (slow)\nRscript R/09_provinces.R               # provinces by age\nRscript R/10_epi_measures.R            # ASMRs, YLL, e-dagger\nRscript R/11_export_rates.R            # What if? rates\nRscript R/12_site_tables.R             # site tables\nRscript R/13_export_life_tables.R      # Your numbers tables\nquarto render\nThe analysis uses R with cansim, dplyr, tidyr, DemoDecomp, and parallel. The site uses Quarto with Observable JS and Observable Plot."
+    "text": "Reproducing the analysis\nAll code is on GitHub. From the project folder, in Terminal:\nRscript R/01_download.R                # download StatCan tables\nRscript R/02_describe_tables.R         # table dimensions\nRscript R/03_cause_groups.R            # 14 cause groups\nRscript R/04_check_other_causes.R      # contents of \"All other\"\nRscript R/05_arriaga.R                 # Arriaga by age\nRscript R/06_horiuchi.R                # Horiuchi by age and cause\nRscript R/07_illdefined_sensitivity.R  # sensitivity analysis\nRscript R/08_confidence_intervals.R    # Monte Carlo CIs (slow)\nRscript R/09_provinces.R               # provinces by age\nRscript R/10_epi_measures.R            # ASMRs, YLL, e-dagger\nRscript R/11_export_rates.R            # What if? rates\nRscript R/12_site_tables.R             # site tables\nRscript R/13_export_life_tables.R      # Your numbers tables\nRscript R/14_banner.R                  # hero stripes\nquarto render\nThe analysis uses R with cansim, dplyr, tidyr, DemoDecomp, and parallel. The site uses Quarto with Observable JS and Observable Plot."
   },
   {
     "objectID": "methods.html#references",
@@ -165,7 +165,7 @@
     "href": "index.html",
     "title": "Where the years went. What moved life expectancy in Canada, 2019 to 2024.",
     "section": "",
-    "text": "Portfolio project · R · Quarto · vital statistics\n\n\nLife expectancy at birth in Canada fell from 82.2 years in 2019 to 81.5 in 2021, then returned to 82.2 in 2024. Same number, different mix: this project breaks those changes down by cause of death and by age.\nSee the causes How it was built Code on GitHub"
+    "text": "Portfolio project · R · Quarto · vital statistics\n\n\nLife expectancy at birth in Canada fell from 82.2 years in 2019 to 81.5 in 2021, then returned to 82.2 in 2024. Same number, different mix: this project breaks those changes down by cause of death and by age.\nSee the causes How it was built Code on GitHub\nBackground: one stripe per year, 1981 to 2024. Darker red where life expectancy at birth fell from the year before."
   },
   {
     "objectID": "index.html#where-the-years-went",

@@ -4,9 +4,11 @@ page-layout: article
 toc: false
 ---
 
-<!-- Hero: flat bubblegum pink (Pop hero style). Title in ink, subtitle in poppy red. -->
+<!-- Hero: bubblegum pink (Pop hero style), title in ink, subtitle in poppy red.
+     Background: one stripe per year, 1981 to 2024, coloured by the change in
+     life expectancy at birth from the year before, made by R/14_banner.R. -->
 
-::::: {.hero-full .column-screen}
+::::: {.hero-full .column-screen style="background-image: url('figures/banner_stripes.png');"}
 
 ```{=html}
 <div class="hero-motif hero-motif-wrap"><img src="images/motif.svg" alt=""></div>
@@ -21,6 +23,8 @@ toc: false
 Life expectancy at birth in Canada fell from 82.2 years in 2019 to 81.5 in 2021, then returned to 82.2 in 2024. Same number, different mix: this project breaks those changes down by cause of death and by age.
 
 [See the causes](causes.qmd){.btn .btn-accent} [How it was built](methods.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/canada-life-expectancy){.btn .btn-ghost}
+
+[Background: one stripe per year, 1981 to 2024. Darker red where life expectancy at birth fell from the year before.]{.hero-note}
 
 ::::
 

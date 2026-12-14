@@ -26,8 +26,24 @@
   --eb-stripe: var(--eb-accent);
 }
 
-/* ---------- Hero: flat bubblegum (no background image) ---------- */
+/* ---------- Hero stripes ----------
+   One stripe per year, 1981 to 2024 (figures/banner_stripes.png, made by
+   R/14_banner.R), coloured by the change in life expectancy at birth from the
+   year before. A bubblegum overlay stays strong behind the ink text on the
+   left and fades out to the right so the stripes show at full colour. Pages
+   without a background image fall back to flat bubblegum. */
 .hero-full { background-color: #FFB8DA; }
+.hero-full::before {
+  background:
+    linear-gradient(100deg, rgba(var(--eb-hero-shade), 0.97) 0%, rgba(var(--eb-hero-shade), 0.9) 40%,
+                    rgba(var(--eb-hero-shade), 0.35) 64%, rgba(var(--eb-hero-shade), 0) 86%);
+}
+/* On narrow screens the text spans the full width, so keep the overlay strong */
+@media (max-width: 900px) {
+  .hero-full::before {
+    background: linear-gradient(100deg, rgba(var(--eb-hero-shade), 0.95) 0%, rgba(var(--eb-hero-shade), 0.88) 100%);
+  }
+}
 
 /* ---------- Stat boxes: red, ink, pink, dark red ---------- */
 .stat-box:nth-child(1) { border-top-color: #E0002B; }

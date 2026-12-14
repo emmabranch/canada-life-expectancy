@@ -49,6 +49,7 @@ Rscript R/10_epi_measures.R            # ASMRs, rate ratios, YLL, cause-deleted,
 Rscript R/11_export_rates.R            # rates for the What if? calculator
 Rscript R/12_site_tables.R             # small tables for the site
 Rscript R/13_export_life_tables.R      # life tables for Your numbers
+Rscript R/14_banner.R                  # hero stripes from yearly e0 changes
 quarto render
 ```
 

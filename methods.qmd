@@ -115,6 +115,7 @@ Rscript R/10_epi_measures.R            # ASMRs, YLL, e-dagger
 Rscript R/11_export_rates.R            # What if? rates
 Rscript R/12_site_tables.R             # site tables
 Rscript R/13_export_life_tables.R      # Your numbers tables
+Rscript R/14_banner.R                  # hero stripes
 quarto render
 ```
 
